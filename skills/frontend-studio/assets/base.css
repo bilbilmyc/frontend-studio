@@ -1,0 +1,76 @@
+/* Import exactly one preset before this file. Opt in with .fs-app. */
+:root {
+  --fs-font: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --fs-mono: ui-monospace,SFMono-Regular,Consolas,monospace;
+  --fs-gap-1:4px; --fs-gap-2:8px; --fs-gap-3:12px; --fs-gap-4:16px;
+  --fs-gap-6:24px; --fs-gap-8:32px; --fs-gap-12:48px;
+}
+.fs-app, .fs-app *, .fs-app *::before, .fs-app *::after { box-sizing:border-box }
+.fs-app {
+  font:400 var(--fs-body)/var(--fs-body-leading) var(--fs-font);
+  background:var(--fs-bg); color:var(--fs-text); font-synthesis:none;
+  accent-color:var(--fs-primary); text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.fs-title, .fs-heading { margin:0; text-wrap:balance; overflow-wrap:anywhere }
+.fs-title { font-size:var(--fs-title); font-weight:var(--fs-title-weight); line-height:1.28; letter-spacing:var(--fs-tracking) }
+.fs-heading { font-size:var(--fs-section); font-weight:var(--fs-heading-weight); line-height:1.4 }
+.fs-caption { font-size:var(--fs-caption); line-height:1.5; color:var(--fs-muted) }
+.fs-number { font-variant-numeric:tabular-nums }
+.fs-muted { color:var(--fs-muted) }
+.fs-app :where(a) { color:var(--fs-primary); text-underline-offset:3px }
+.fs-app :where(button,select,textarea,input) { font:inherit; color:inherit }
+.fs-app :where(button,select,[type=range]) { cursor:pointer }
+.fs-app :where(a,button,input,textarea,select,summary,[tabindex]):focus-visible {
+  outline:2px solid var(--fs-focus); outline-offset:3px;
+}
+.fs-button, .fs-field {
+  min-height:var(--fs-control); padding:var(--fs-gap-1) var(--fs-padding);
+  color:var(--fs-text); border-radius:var(--fs-radius); background:var(--fs-surface);
+  border:1px solid var(--fs-control-border); line-height:1.35;
+  transition:background-color var(--fs-motion),color var(--fs-motion),border-color var(--fs-motion);
+}
+.fs-field { width:100%; min-width:0; padding-inline:var(--fs-gap-3) }
+.fs-field::placeholder { color:var(--fs-muted); opacity:1 }
+.fs-field[aria-invalid=true] { border-color:var(--fs-danger) }
+.fs-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--fs-gap-2);
+  text-align:center; text-decoration:none; border-radius:var(--fs-button-radius);
+  font-weight:var(--fs-button-weight); white-space:normal; overflow-wrap:anywhere;
+}
+.fs-button svg, .fs-icon { width:var(--fs-icon); height:var(--fs-icon); flex:none }
+.fs-button[data-kind=quiet] { border-color:transparent; background:transparent }
+.fs-button:hover { background:var(--fs-hover) }
+.fs-button:active, .fs-button[aria-pressed=true], .fs-list [aria-current=page] {
+  background:var(--fs-selected); color:var(--fs-on-selected);
+}
+.fs-button[data-kind=primary] { color:var(--fs-on-primary); background:var(--fs-primary); border-color:transparent }
+.fs-button[data-kind=primary]:hover { background:var(--fs-primary-hover) }
+.fs-button[data-kind=primary]:active { background:var(--fs-primary-active) }
+.fs-app .fs-button:disabled, .fs-app .fs-field:disabled {
+  background:var(--fs-disabled-bg); color:var(--fs-disabled-text); border-color:transparent; cursor:not-allowed;
+}
+.fs-panel, .fs-menu, .fs-dialog {
+  background:var(--fs-surface); color:var(--fs-text); border:var(--fs-rule-width) solid var(--fs-border);
+  border-radius:var(--fs-panel-radius); padding:var(--fs-padding); min-width:0;
+  box-shadow:var(--fs-panel-shadow);
+}
+.fs-menu, .fs-dialog { border:1px solid var(--fs-border); box-shadow:var(--fs-float-shadow) }
+.fs-menu { padding:var(--fs-gap-1); border-radius:var(--fs-radius) }
+.fs-menu .fs-button { width:100%; justify-content:flex-start; border-radius:var(--fs-radius) }
+.fs-dialog { width:min(92vw,32rem); max-height:90svh; overflow:auto; margin:auto }
+.fs-dialog::backdrop { background:#10152466 }
+.fs-table { width:100%; border-collapse:collapse; text-align:start; font-variant-numeric:tabular-nums }
+.fs-table :is(th,td) { text-align:start; height:var(--fs-row); padding:var(--fs-gap-1) var(--fs-gap-3); border-bottom:1px solid var(--fs-border) }
+.fs-table th { font-weight:var(--fs-heading-weight); font-size:var(--fs-caption); color:var(--fs-muted) }
+.fs-table tbody tr:has(button,a):hover { background:var(--fs-hover) }
+.fs-table tr[aria-selected=true] { background:var(--fs-selected) }
+.fs-state[data-state=success] { color:var(--fs-success) }
+.fs-state[data-state=warning] { color:var(--fs-warning) }
+.fs-state[data-state=error] { color:var(--fs-danger) }
+@media (pointer:coarse) {
+  .fs-app :is(.fs-button,.fs-field) { min-height:max(44px,var(--fs-control)) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fs-app { --fs-motion:0ms }
+}

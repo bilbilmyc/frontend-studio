@@ -1,0 +1,100 @@
+/* frontend-studio v1.1.0 | notion | default=light */
+:root {
+  --fs-body: 14px;
+  --fs-section: 16px;
+  --fs-title: 24px;
+  --fs-caption: 12px;
+  --fs-control: 34px;
+  --fs-radius: 5px;
+  --fs-panel-radius: 5px;
+  --fs-button-radius: 5px;
+  --fs-padding: 10px;
+  --fs-row: 40px;
+  --fs-gutter: 24px;
+  --fs-icon: 17px;
+  --fs-title-weight: 700;
+  --fs-heading-weight: 600;
+  --fs-button-weight: 500;
+  --fs-body-leading: 1.68;
+  --fs-tracking: -.018em;
+  --fs-rule-width: 0px;
+  --fs-motion: 100ms;
+}
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --fs-bg: #FFFFFF;
+  --fs-surface: #F7F7F5;
+  --fs-text: #37352F;
+  --fs-muted: #65625B;
+  --fs-primary: #1371C5;
+  --fs-on-primary: #FFFFFF;
+  --fs-primary-hover: #1165AF;
+  --fs-primary-active: #0F5A9E;
+  --fs-hover: #EEEEEC;
+  --fs-selected: #E2EBF1;
+  --fs-on-selected: #1269B7;
+  --fs-border: #DCDCD9;
+  --fs-control-border: #8D8C89;
+  --fs-focus: #1371C5;
+  --fs-disabled-bg: #E9E8E6;
+  --fs-disabled-text: #65625B;
+  --fs-success: #126440;
+  --fs-warning: #864911;
+  --fs-danger: #B22833;
+  --fs-panel-shadow: none;
+  --fs-float-shadow: 0 10px 32px #19263824;
+  --fs-accent-wash: #F2F7FC;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fs-bg: #191919;
+  --fs-surface: #242423;
+  --fs-text: #EEEDEB;
+  --fs-muted: #B9B6B0;
+  --fs-primary: #85BCF5;
+  --fs-on-primary: #112132;
+  --fs-primary-hover: #92C3F6;
+  --fs-primary-active: #9DC9F7;
+  --fs-hover: #343433;
+  --fs-selected: #343C45;
+  --fs-on-selected: #85BCF5;
+  --fs-border: #444443;
+  --fs-control-border: #858483;
+  --fs-focus: #85BCF5;
+  --fs-disabled-bg: #333332;
+  --fs-disabled-text: #B9B6B0;
+  --fs-success: #86DEB5;
+  --fs-warning: #FFD386;
+  --fs-danger: #FF9C9C;
+  --fs-panel-shadow: none;
+  --fs-float-shadow: 0 12px 32px #00000066;
+  --fs-accent-wash: #23282D;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --fs-bg: #191919;
+    --fs-surface: #242423;
+    --fs-text: #EEEDEB;
+    --fs-muted: #B9B6B0;
+    --fs-primary: #85BCF5;
+    --fs-on-primary: #112132;
+    --fs-primary-hover: #92C3F6;
+    --fs-primary-active: #9DC9F7;
+    --fs-hover: #343433;
+    --fs-selected: #343C45;
+    --fs-on-selected: #85BCF5;
+    --fs-border: #444443;
+    --fs-control-border: #858483;
+    --fs-focus: #85BCF5;
+    --fs-disabled-bg: #333332;
+    --fs-disabled-text: #B9B6B0;
+    --fs-success: #86DEB5;
+    --fs-warning: #FFD386;
+    --fs-danger: #FF9C9C;
+    --fs-panel-shadow: none;
+    --fs-float-shadow: 0 12px 32px #00000066;
+    --fs-accent-wash: #23282D;
+  }
+}

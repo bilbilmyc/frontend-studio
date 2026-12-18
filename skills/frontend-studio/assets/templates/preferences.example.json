@@ -1,0 +1,10 @@
+{
+  "language": "zh-CN",
+  "appearance": "adaptive",
+  "density": "adaptive",
+  "preferredStyles": [],
+  "icons": "auto",
+  "emoji": "restricted",
+  "decorativeMetrics": false,
+  "verifyScreenshots": true
+}

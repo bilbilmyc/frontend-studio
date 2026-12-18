@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.checks/
+__pycache__/
+*.py[cod]
+*.tgz
+.env*
+.DS_Store
+*.log
+.venv/
+skills-lock.json

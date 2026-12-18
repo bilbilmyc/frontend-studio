@@ -1,0 +1,100 @@
+/* frontend-studio v1.1.0 | linear | default=dark */
+:root {
+  --fs-body: 13px;
+  --fs-section: 15px;
+  --fs-title: 18px;
+  --fs-caption: 12px;
+  --fs-control: 36px;
+  --fs-radius: 7px;
+  --fs-panel-radius: 10px;
+  --fs-button-radius: 7px;
+  --fs-padding: 12px;
+  --fs-row: 36px;
+  --fs-gutter: 16px;
+  --fs-icon: 16px;
+  --fs-title-weight: 580;
+  --fs-heading-weight: 550;
+  --fs-button-weight: 510;
+  --fs-body-leading: 1.5;
+  --fs-tracking: -.015em;
+  --fs-rule-width: 1px;
+  --fs-motion: 120ms;
+}
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fs-bg: #0E0F12;
+  --fs-surface: #191A21;
+  --fs-text: #EDEEF2;
+  --fs-muted: #AAAFC2;
+  --fs-primary: #9197FF;
+  --fs-on-primary: #111125;
+  --fs-primary-hover: #9DA2FF;
+  --fs-primary-active: #A7ACFF;
+  --fs-hover: #2A2B32;
+  --fs-selected: #2C2E45;
+  --fs-on-selected: #9197FF;
+  --fs-border: #3B3C42;
+  --fs-control-border: #7F8085;
+  --fs-focus: #9197FF;
+  --fs-disabled-bg: #292A31;
+  --fs-disabled-text: #AAAFC2;
+  --fs-success: #86DEB5;
+  --fs-warning: #FFD386;
+  --fs-danger: #FF9C9C;
+  --fs-panel-shadow: 0 2px 8px #0000000A;
+  --fs-float-shadow: 0 12px 32px #00000066;
+  --fs-accent-wash: #1A1B27;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --fs-bg: #F7F7FA;
+  --fs-surface: #FFFFFF;
+  --fs-text: #20212A;
+  --fs-muted: #595A6C;
+  --fs-primary: #575DCD;
+  --fs-on-primary: #FFFFFF;
+  --fs-primary-hover: #4D53B6;
+  --fs-primary-active: #464AA4;
+  --fs-hover: #F5F5F5;
+  --fs-selected: #F0F0FB;
+  --fs-on-selected: #575DCD;
+  --fs-border: #E0E0E1;
+  --fs-control-border: #8D8D91;
+  --fs-focus: #575DCD;
+  --fs-disabled-bg: #EEEEEF;
+  --fs-disabled-text: #595A6C;
+  --fs-success: #126440;
+  --fs-warning: #864911;
+  --fs-danger: #B22833;
+  --fs-panel-shadow: 0 2px 8px #0000000A;
+  --fs-float-shadow: 0 10px 32px #19263824;
+  --fs-accent-wash: #EEEFF8;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --fs-bg: #F7F7FA;
+    --fs-surface: #FFFFFF;
+    --fs-text: #20212A;
+    --fs-muted: #595A6C;
+    --fs-primary: #575DCD;
+    --fs-on-primary: #FFFFFF;
+    --fs-primary-hover: #4D53B6;
+    --fs-primary-active: #464AA4;
+    --fs-hover: #F5F5F5;
+    --fs-selected: #F0F0FB;
+    --fs-on-selected: #575DCD;
+    --fs-border: #E0E0E1;
+    --fs-control-border: #8D8D91;
+    --fs-focus: #575DCD;
+    --fs-disabled-bg: #EEEEEF;
+    --fs-disabled-text: #595A6C;
+    --fs-success: #126440;
+    --fs-warning: #864911;
+    --fs-danger: #B22833;
+    --fs-panel-shadow: 0 2px 8px #0000000A;
+    --fs-float-shadow: 0 10px 32px #19263824;
+    --fs-accent-wash: #EEEFF8;
+  }
+}

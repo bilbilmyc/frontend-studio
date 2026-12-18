@@ -1,0 +1,82 @@
+# Frontend Studio
+
+[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/studio.html) · [更新日志](CHANGELOG.md)
+
+给 Codex 和 Claude Code 的前端设计技能。先问清人在页面上要完成什么，再选产品形态和视觉预设。项目用 DESIGN.md 记录已确认的选择，后续会话沿用。修一个按钮时只处理相关范围。
+
+[![六套图片压缩工具参考](skills/frontend-studio/assets/screenshots/overview.jpg)](https://bilbilmyc.github.io/frontend-studio/?scene=tool)
+
+## 在新电脑上安装
+
+需要 Node.js 20 或以上版本和 npx。下面用 GitHub Release 固定到 1.1.0，无需登录 GitHub。建议在普通用户权限下运行。安装前想查看变更，可在命令最后加 `--dry-run`。
+
+```sh
+npx --yes --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/frontend-studio-1.1.0.tgz frontend-studio init
+```
+
+默认同时安装到 Codex 和 Claude Code。只装一个就追加 `--agent=codex` 或 `--agent=claude-code`，后续更新和诊断保持同一选择。安装完成后开一个新会话，输入「我想做个处理图片的网站」，观察它是否先问输入、操作和期望的结果。也可以直接写 `$frontend-studio`。不要用不带来源的 `npx frontend-studio`，本项目通过 GitHub 分发。
+
+| 操作 | 把命令末尾的 init 换为 |
+|---|---|
+| 检查文件一致性、默认规则、个人偏好和可选的 Python 浏览器环境 | `doctor` |
+| 已安装机器升级到该包版本 | `update`，将 URL 中两处版本都改成目标发行版。重复执行相同版本会跳过 |
+| 退回上一次安装器操作之前 | `restore` |
+| 撤销安装器管理过的全部变更 | `uninstall`。曾手动安装旧版的机器会恢复旧版 |
+| 对已有技能仅补 Codex 默认配置 | `init --configure-only --agent=codex` |
+
+- Codex 安装到 `~/.agents/skills/frontend-studio`，Claude Code 安装到 `~/.claude/skills/frontend-studio`。支持 CODEX_HOME 与 CLAUDE_CONFIG_DIR。测试可设置 FRONTEND_STUDIO_HOME 将整个配置隔离到另一目录。
+- 选中 Codex 时，安装器保留原有说明，在用户 AGENTS.md 中合并[默认规则](skills/frontend-studio/assets/templates/codex-defaults.md)。存在非空 AGENTS.override.md 时改用该文件。仅当共享目录已安装 frontend-design 或 frontend-ui-engineering 时，才把它们的 Codex 隐式调用设置为关闭。Claude Code 依靠技能描述匹配，安装器不改 CLAUDE.md。
+- 初次安装会备份同名且可识别的旧版。备份和事务记录在 `~/.frontend-studio/`，只保存在本机。遇到链接、无法识别的目录、受管文件后续变更或备份损坏时会拒绝可能覆盖数据的操作。先查看错误和备份。restore 与 uninstall 按整次操作执行，支持 `--dry-run`，保留偏好与备份。
+- 个人设置在 `~/.frontend-studio/preferences.json`。可在几台设备之间自行复制这一文件。见[字段说明](skills/frontend-studio/references/preferences.md)。更新不覆盖偏好，不联网同步个人配置。项目已确认的规则优先。
+
+## 只安装技能文件
+
+适合已有全局规则、希望自己使用 skills 管理版本的环境。需 Git。与上面的安装器选择一条更新路径，避免两边同时管理同一目录。
+
+```sh
+npx --yes skills@1.11.0 add bilbilmyc/frontend-studio --skill frontend-studio -g -a codex -a claude-code --copy -y
+npx --yes skills@1.11.0 update frontend-studio -g -y
+```
+
+该命令跟随仓库默认分支。它不写 Codex 的全局规则，也不调整其他技能。可以额外用上面的 `init --configure-only --agent=codex` 补上规则，之后继续用 skills 升级技能文件。需要固定版本时优先使用对应版本的 Release 包。
+
+## 选布局、试风格
+
+- [企业官网](https://bilbilmyc.github.io/frontend-studio/?scene=company) · [产品介绍页](https://bilbilmyc.github.io/frontend-studio/?scene=landing) · [用户端产品](https://bilbilmyc.github.io/frontend-studio/?scene=product) · [单次小工具](https://bilbilmyc.github.io/frontend-studio/?scene=tool) · [创作工作台](https://bilbilmyc.github.io/frontend-studio/?scene=creative)
+- [批处理工作台](https://bilbilmyc.github.io/frontend-studio/?scene=batch) · [资源浏览](https://bilbilmyc.github.io/frontend-studio/?scene=library) · [文档内容](https://bilbilmyc.github.io/frontend-studio/?scene=document) · [管理后台](https://bilbilmyc.github.io/frontend-studio/?scene=admin) · [监控看板](https://bilbilmyc.github.io/frontend-studio/?scene=monitor)
+
+每种布局都能切换 Apple、Linear、Notion、Vercel、Material、专业桌面六套预设。可对照中英文、明暗外观与不同屏宽，复制选择到下一次对话。名称仅表示视觉方向。图库使用模拟数据，上传示例只读取文件名。下载 studio.html 可离线打开。技能自带 29 张参考图。
+
+| 设计手册 | 可试的内容 |
+|---|---|
+| [交互组件](https://bilbilmyc.github.io/frontend-studio/?scene=components) | 密码校验、多选标签、排序分页、跨页移除、抽屉、提示 |
+| [状态与恢复](https://bilbilmyc.github.io/frontend-studio/?scene=states) | 11 种状态、拖入、取消、断线与失败重试 |
+| [指标与图表](https://bilbilmyc.github.io/frontend-studio/?scene=data) | 容量、时间窗、图表取值和零值、无数据、失败的区别 |
+| [图标与动效](https://bilbilmyc.github.io/frontend-studio/?scene=icons) | 统一尺寸、表情边界、操作反馈和减少动态效果 |
+| [设计正反例](https://bilbilmyc.github.io/frontend-studio/?scene=compare) | 同一任务在两种布局下的操作顺序 |
+
+## 使用举例
+
+> 我每天处理一百张图片，只关心上传失败和相册剩余空间。中文深色，电脑用，其余你定，先给方案。
+
+一个合理的回答会把上传队列放在主区域，用一行显示相册和可用空间。成功项收起，失败项保留文件名、原因和重试入口。验收时模拟 3 张失败，确认已收到的 97 张不会重传。只要方案时不创建文件。
+
+开发时可导出一套 CSS 并执行[界面检查](skills/frontend-studio/references/verification.md)。这些脚本需要 Python 3.10+，页面截图还需 Python Playwright 和 Chromium。脚本提供可复核的证据，仍需实际看截图和走一遍核心操作。
+
+## 本地开发与测试
+
+```sh
+npm ci
+python -m pip install -r tests/requirements.txt
+python -m playwright install chromium
+npm run bundle
+npm test
+npm run test:npx
+npm run test:ui
+```
+
+`npm run bundle` 校验版本、图标、预设和引用，生成 dist/site、单文件图库、安装包及 SHA256SUMS.txt。npx 测试使用临时主目录、模拟旧版和本地 Git 提交，验证两种安装路径。浏览器检查 720 个画面组合及 120 个导出布局组合。发布后用 `npm run test:npx -- --public` 检查线上来源。
+
+主分支通过 GitHub Actions 测试后部署 Pages。维护者可手动运行工作流并选中 draft 生成待核对的 Release 草稿。
+
+项目采用 [MIT](LICENSE) 许可。[第三方声明](THIRD_PARTY_NOTICES.md)列出图库依赖。商标归各自权利人所有，本项目与示例品牌无隶属关系。

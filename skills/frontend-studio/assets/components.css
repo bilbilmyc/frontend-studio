@@ -1,0 +1,51 @@
+/* Optional interaction patterns. Use alongside base.css and one preset. */
+.fs-button[data-kind=danger] { color:var(--fs-danger); border-color:currentColor }
+.fs-button[data-kind=danger]:hover { background:color-mix(in srgb,var(--fs-danger) 8%,var(--fs-surface)) }
+.fs-button[data-kind=icon] { padding-inline:var(--fs-gap-2); min-width:var(--fs-control) }
+.fs-button[aria-busy=true] { cursor:progress }
+.fs-toggle {
+  flex:none; position:relative; width:38px; height:24px; border:1px solid var(--fs-control-border);
+  background:var(--fs-surface); border-radius:24px; transition:background-color var(--fs-motion);
+}
+.fs-toggle::after {
+  content:""; position:absolute; inset:3px auto auto 3px; width:16px; height:16px;
+  border-radius:50%; background:var(--fs-muted); transition:transform var(--fs-motion) ease-out;
+}
+.fs-toggle[aria-checked=true] { background:var(--fs-primary); border-color:transparent }
+.fs-toggle[aria-checked=true]::after { transform:translateX(14px); background:var(--fs-on-primary) }
+.fs-tabs { display:flex; gap:var(--fs-gap-4); border-bottom:1px solid var(--fs-border); flex-wrap:wrap }
+.fs-tabs [role=tab] {
+  padding:var(--fs-gap-2) 0; min-height:var(--fs-control); border:0; border-bottom:2px solid transparent;
+  background:none; color:var(--fs-muted);
+}
+.fs-tabs [aria-selected=true] { border-color:currentColor; color:var(--fs-primary) }
+.fs-drawer { margin:0 0 0 auto; height:100dvh; max-height:none; width:min(92vw,25rem); border-radius:0; padding:var(--fs-gap-6) }
+.fs-stack { display:grid; gap:var(--fs-gap-4); min-width:0; align-content:start; grid-template-columns:minmax(0,1fr) }
+.fs-row { display:flex; align-items:center; gap:var(--fs-gap-2); flex-wrap:wrap }
+.fs-error { color:var(--fs-danger); font-size:var(--fs-caption) }
+.fs-toast {
+  position:fixed; inset:auto 0 var(--fs-gap-6); width:fit-content; max-width:90vw; margin:auto; z-index:10;
+  padding:var(--fs-gap-3) var(--fs-gap-4); border:1px solid var(--fs-border); border-radius:var(--fs-radius);
+  color:var(--fs-text); background:var(--fs-surface); box-shadow:var(--fs-float-shadow);
+}
+.fs-tip { position:relative }
+.fs-tip [role=tooltip] {
+  display:none; position:absolute; bottom:calc(100% + var(--fs-gap-2)); left:50%; transform:translateX(-50%);
+  background:var(--fs-text); color:var(--fs-bg); padding:var(--fs-gap-1) var(--fs-gap-2);
+  font-size:var(--fs-caption); width:max-content; max-width:min(15rem,60vw); border-radius:var(--fs-radius); z-index:1;
+}
+.fs-tip:not([data-dismissed=true]):is(:focus-within,:hover) [role=tooltip] { display:block }
+.fs-drop {
+  display:grid; justify-items:center; gap:var(--fs-gap-2); text-align:center; padding:var(--fs-gap-6);
+  border:1px dashed var(--fs-control-border); border-radius:var(--fs-radius); cursor:pointer; min-width:0;
+}
+.fs-drop:is(:focus-within,[data-over=true]) { outline:2px solid var(--fs-focus); background:var(--fs-hover) }
+.fs-sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media (prefers-reduced-motion:no-preference) {
+  .fs-toast,.fs-dialog[open] { animation:fs-arrive var(--fs-motion) ease-out }
+  @keyframes fs-arrive { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:translateY(0) } }
+}
+@media (pointer:coarse) {
+  .fs-button[data-kind=icon] { min-width:44px }
+  .fs-toggle::before { content:""; position:absolute; inset:-11px -4px }
+}

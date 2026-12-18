@@ -1,0 +1,27 @@
+{
+  "name": "frontend-studio",
+  "version": "1.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "A task-first frontend design skill with six themes, ten product layouts and local checks",
+  "type": "module",
+  "bin": { "frontend-studio": "cli/studio.mjs" },
+  "files": ["cli", "skills/frontend-studio", "THIRD_PARTY_NOTICES.md","README.en.md"],
+  "repository": "github:bilbilmyc/frontend-studio",
+  "homepage": "https://bilbilmyc.github.io/frontend-studio/",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node gallery/build.mjs",
+    "test": "node --test tests/cli.test.mjs",
+    "check": "node tools/verify.mjs",
+    "bundle": "npm run check && npm run build && node tools/bundle.mjs",
+    "test:ui": "python tests/studio_gallery.py && python tests/studio_skill.py",
+    "test:npx": "node tests/npx.mjs"
+  },
+  "devDependencies": {
+    "lucide-react": "1.66.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "esbuild": "0.28.2"
+  }
+}
