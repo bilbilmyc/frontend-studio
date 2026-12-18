@@ -5,6 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash,randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {defaultManager, managers, runInspection} from '../skills/frontend-studio/scripts/inspect_project.mjs';
 
 const name='frontend-studio';
 const bundle=fileURLToPath(new URL('../skills/frontend-studio/',import.meta.url));
@@ -173,6 +174,7 @@ function installedVersion(dir){
 function validatePreferences(pref){
   if(!pref||Array.isArray(pref)||typeof pref!=='object')fail('Expected an object');
   const choices={
+    packageManager:managers,
     language:['zh-CN','en','bilingual','adaptive'],
     density:['adaptive','compact','comfortable'],
     appearance:['adaptive','light','dark','system','both'],
@@ -274,16 +276,24 @@ function doctor(){
   const pw=py&&spawnSync(py,['-B','-c',probe],{encoding:'utf8',timeout:15000,windowsHide:true});
   const ready=pw?.status===0?pw.stdout.trim():'optional, launch unavailable';
   tell('Python 3.10+:',py||'optional, missing','/ Playwright and Chromium:',ready);
+  let preferred=defaultManager;
   if(exists(personal)){
-    try { validatePreferences(JSON.parse(text(personal))); tell('Preferences:',personal) }
+    try {
+      const prefs=JSON.parse(text(personal));
+      validatePreferences(prefs);
+      preferred=prefs.packageManager??defaultManager;
+      tell('Preferences:',personal);
+    }
     catch (err){tell('Invalid preferences:',err instanceof SyntaxError?'malformed JSON':err.message);ok=false}
   }
+  tell('New web projects:',preferred,'/ Existing projects: follow their package manager');
   if(!ok)process.exitCode=1;
 }
 try{
   if(selected.length>1&&path.resolve(targets.codex)===path.resolve(targets.claude))fail('Overlapping skill destinations. Select a single agent.');
-  if(!['codex','claude-code','both'].includes(agent)||flags.some(f=>!['--dry-run','--configure-only','--agent='+agent].includes(f)))fail('Invalid option. Run help.');
-  if(command==='doctor')doctor();
+  if(command==='inspect')process.exitCode=runInspection(flags);
+  else if(!['codex','claude-code','both'].includes(agent)||flags.some(f=>!['--dry-run','--configure-only','--agent='+agent].includes(f)))fail('Invalid option. Run help.');
+  else if(command==='doctor')doctor();
   else if(['init','update','uninstall','restore'].includes(command)){
     if(['uninstall','restore'].includes(command)&&flags.some(x=>x!=='--dry-run'))fail('Restore works on whole transactions. Only --dry-run is supported.');
     guard(history);
@@ -294,6 +304,7 @@ try{
   else{
     tell('frontend-studio init|update [--agent=both|codex|claude-code] [--configure-only] [--dry-run]');
     tell('frontend-studio doctor [--agent=both|codex|claude-code]');
+    tell('frontend-studio inspect <directory> [--new] [--manager=pnpm|npm|yarn|bun] [--standalone]');
     tell('frontend-studio restore|uninstall [--dry-run]');
     if(!['-h','--help','help'].includes(command))process.exitCode=2;
   }

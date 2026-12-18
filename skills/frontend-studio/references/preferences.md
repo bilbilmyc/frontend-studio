@@ -1,4 +1,4 @@
-# 语言和外观
+# 语言、外观与工程偏好
 
 ## 先判断范围
 
@@ -25,6 +25,7 @@
 
 | 字段 | 取值与用途 |
 |---|---|
+| packageManager | pnpm、npm、yarn、bun。仅在全新且需要依赖管理的独立工程中使用。字段缺失或无效时默认 pnpm。见[工程初始化规范](engineering.md) |
 | language | zh-CN、en、bilingual、adaptive。用于缺少语言要求的新界面，不改变对话语言 |
 | appearance | adaptive 延续预设，或 light、dark、system、both。both 表示产品需要切换 |
 | density | adaptive、compact、comfortable。只调整密度，保留项目视觉语义 |

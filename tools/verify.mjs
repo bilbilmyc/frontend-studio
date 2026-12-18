@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {defaultManager,inspectProject} from '../skills/frontend-studio/scripts/inspect_project.mjs';
 const pkg=JSON.parse(fs.readFileSync('package.json'));
 const root='skills/frontend-studio';
 const get=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -15,7 +16,14 @@ for(const name of ['apple','linear','notion','vercel','material','professional']
 const config=get('agents/openai.yaml');
 for(const [,file] of config.matchAll(/icon_(?:small|large): "(.+?)"/g))assert.ok(get(file).length);
 assert.ok(config.includes('allow_implicit_invocation: true'));
-JSON.parse(get('assets/templates/preferences.example.json'));
+assert.equal(JSON.parse(get('assets/templates/preferences.example.json')).packageManager,defaultManager);
+assert.equal(inspectProject('.').manager,'npm');
+assert.equal(JSON.parse(fs.readFileSync('package-lock.json')).packages[''].version,pkg.version);
+for(const f of ['README.md','README.en.md',root+'/SKILL.md']){
+  const source=fs.readFileSync(f,'utf8');
+  assert.ok(source.includes('releases/download/v'+pkg.version+'/studio.html'),f);
+  if(f.startsWith('README'))assert.ok(source.includes('v'+pkg.version+'/frontend-studio-'+pkg.version+'.tgz'),f);
+}
 assert.equal(fs.readdirSync('skills').length,1);
 const screenshotCount=fs.readdirSync(root,{recursive:true}).filter(n=>n.endsWith('.jpg')).length;
 assert.equal(screenshotCount,29);

@@ -6,7 +6,7 @@ const palettes = await Promise.all(names.map(name=>readFile(root+'presets/'+name
 const css=await Promise.all([root+'base.css',root+'layouts.css',root+'components.css','gallery/app.css','gallery/guide.css'].map(p=>readFile(p,'utf8')));
 const files=['studio-sheet.png','dolomites.png','pine-house.png'];
 const images=await Promise.all(files.map(p=>readFile('gallery/images/'+p,'base64')));
-const result=await build({entryPoints:['gallery/app.jsx'],bundle:true,write:false,format:'iife',minify:true,charset:'utf8',target:'es2022',jsx:'automatic',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}});
+const result=await build({entryPoints:['gallery/app.jsx'],tsconfigRaw:{compilerOptions:{alwaysStrict:true}},bundle:true,write:false,format:'iife',minify:true,charset:'utf8',target:'es2022',jsx:'automatic',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}});
 const icon=await readFile(root+'studio.svg','base64');
 const notice=await readFile('THIRD_PARTY_NOTICES.md','utf8');
 const license=await readFile('LICENSE','utf8');

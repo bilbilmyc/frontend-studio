@@ -117,3 +117,17 @@ test('doctor reports unsupported preferences without rewriting them',t=>{
   assert.match(run('fails','doctor','--agent=claude-code'),/Invalid preferences/);
   assert.equal(read(preferences),'{"appearance":"purple"}');
 });
+test('personal tool applies to new projects and is retained on repeated install',t=>{
+  const {put,read,run,abs}=fixture(t);
+  run('init');
+  assert.equal(JSON.parse(read(preferences)).packageManager,'pnpm');
+  put(preferences,'{"packageManager":"yarn","language":"en"}');
+  run('update');
+  assert.match(run('doctor'),/New web projects: yarn/);
+  assert.equal(JSON.parse(run('inspect',abs('new'),'--new')).manager,'yarn');
+  put('existing/bun.lock','');
+  assert.equal(JSON.parse(run('inspect',abs('existing'))).manager,'bun');
+  assert.equal(read(preferences),'{"packageManager":"yarn","language":"en"}');
+  put(preferences,'{"packageManager":"invalid"}');
+  assert.match(run('fails','doctor'),/packageManager/);
+});

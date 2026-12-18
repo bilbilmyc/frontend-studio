@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 
 const project=process.cwd();
 const pkg=JSON.parse(fs.readFileSync('package.json'));
@@ -47,6 +48,33 @@ function pack(dir){
   const name=run(process.execPath,[npm,'pack','--silent','--pack-destination',tmp],dir,profile).trim().split('\n').at(-1);
   return path.join(tmp,name);
 }
+function checkInspector(cli,tar){
+  const future=path.join(tmp,'new web app');
+  const active=path.join(tmp,'existing-web-app');
+  write(path.join(active,'package-lock.json'),'{}');
+  assert.match(cli(tar,'inspect',future,'--new'),/"manager": "pnpm"/);
+  assert.ok(!fs.existsSync(future));
+  assert.match(cli(tar,'inspect',active),/"manager": "npm"/);
+  assert.deepEqual(fs.readdirSync(active),['package-lock.json']);
+}
+function previousRelease(file){
+  const old=path.resolve(file);
+  assert.equal(createHash('sha256').update(fs.readFileSync(old)).digest('hex'),
+    'a4567294ea7f13d0dc3a951c1c21f63caffecaac6374a5a74c15705d58d9f908','Expected the published v1.1.0 release package');
+  const current=pack(project);
+  const cli=(tar,...args)=>call(managed,profile,'--package='+tar,'frontend-studio',...args);
+  cli(old,'init');copies(managed,'1.1.0');
+  const keep=[path.join(managed,'.frontend-studio','preferences.json'),path.join(managed,'.codex','AGENTS.md')];
+  const snapshot=()=>keep.map(p=>fs.readFileSync(p));
+  const original=snapshot();
+  cli(current,'update');copies(managed,release);
+  assert.deepEqual(snapshot(),original);
+  checkInspector(cli,current);
+  assert.match(cli(current,'doctor'),/New web projects: pnpm/);
+  cli(current,'restore');copies(managed,'1.1.0');
+  assert.deepEqual(snapshot(),original);
+  console.log('Real v1.1.0 release -> '+release+' -> 1.1.0 verified in two agents. Preferences and routing preserved.');
+}
 function packaged(){
   fs.cpSync('cli',path.join(source,'cli'),{recursive:true});
   fs.cpSync(skill,path.join(source,skill),{recursive:true});
@@ -62,6 +90,7 @@ function packaged(){
   cli(current,'update');copies(managed,release);
   assert.equal(reader(pref),'{"language":"en"}');
   assert.match(cli(current,'doctor'),/verified/);
+  checkInspector(cli,current);
   assert.match(cli(current,'init'),/up to date/);
   cli(current,'restore');copies(managed,'1.0.0');
   cli(current,'uninstall');
@@ -103,12 +132,14 @@ function hosted(){
   const cli=(tar,...args)=>call(managed,profile,...allow,'--package='+tar,'frontend-studio',...args);
   const base='https://github.com/bilbilmyc/frontend-studio/releases/download/v'+release+'/frontend-studio-'+release+'.tgz';
   cli(base,'init');copies(managed,release);
+  checkInspector(cli,base);
   assert.match(cli(base,'update'),/up to date/);
   assert.match(cli(base,'doctor'),/verified/);
   console.log('Public release tarball: npx init/update/doctor OK');
 }
 try{
   if(process.argv.includes('--public')){hosted();standard(true)}
+  else if(process.argv.includes('--previous'))previousRelease(process.argv[process.argv.indexOf('--previous')+1]);
   else if(process.argv.includes('--live-skills'))standard(true);
   else if(process.argv.includes('--fixture')){fs.cpSync(skill,path.join(source,skill),{recursive:true});write(path.join(source,skill,'VERSION'),'1.0.0\n');standard()}
   else{packaged();standard()}

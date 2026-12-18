@@ -1,6 +1,6 @@
 # Frontend Studio
 
-[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/studio.html) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/studio.html) · [更新日志](CHANGELOG.md)
 
 给 Codex 和 Claude Code 的前端设计技能。先问清人在页面上要完成什么，再选产品形态和视觉预设。项目用 DESIGN.md 记录已确认的选择，后续会话沿用。修一个按钮时只处理相关范围。
 
@@ -8,10 +8,10 @@
 
 ## 在新电脑上安装
 
-需要 Node.js 20 或以上版本和 npx。下面用 GitHub Release 固定到 1.1.0，无需登录 GitHub。建议在普通用户权限下运行。安装前想查看变更，可在命令最后加 `--dry-run`。
+需要 Node.js 20 或以上版本和 npx。下面用 GitHub Release 固定到 1.2.0，无需登录 GitHub。建议在普通用户权限下运行。安装前想查看变更，可在命令最后加 `--dry-run`。
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/frontend-studio-1.1.0.tgz frontend-studio init
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/frontend-studio-1.2.0.tgz frontend-studio init
 ```
 
 [npm 12 的默认规则](https://blog.github.com/changelog/2026-06-24-upcoming-breaking-changes-for-npm-v12/)要求显式允许远程安装包。`--allow-remote=root` 仅用于本次命令直接指定的包，不改全局配置。旧版 npm 不识别这个参数时可去掉它。
@@ -21,6 +21,7 @@ npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-st
 | 操作 | 把命令末尾的 init 换为 |
 |---|---|
 | 检查文件一致性、默认规则、个人偏好和可选的 Python 浏览器环境 | `doctor` |
+| 只读判断当前目录的包管理器 | `inspect .`。已确认的独立新目录用 `inspect ./my-app --new` |
 | 已安装机器升级到该包版本 | `update`，将 URL 中两处版本都改成目标发行版。重复执行相同版本会跳过 |
 | 退回上一次安装器操作之前 | `restore` |
 | 撤销安装器管理过的全部变更 | `uninstall`。曾手动安装旧版的机器会恢复旧版 |
@@ -41,6 +42,21 @@ npx --yes skills@1.11.0 update frontend-studio -g -y
 ```
 
 该命令跟随仓库默认分支。它不写 Codex 的全局规则，也不调整其他技能。可以额外用上面的 `init --configure-only --agent=codex` 补上规则，之后继续用 skills 升级技能文件。需要固定版本时优先使用对应版本的 Release 包。
+
+## 1.2 的工程默认值
+
+常规全新 Web 应用采用 **pnpm、React、TypeScript 严格模式、Vite 和原生 CSS 变量**。独立 HTML 小工具不需要安装依赖，内容站按部署和收录要求选择静态输出或服务端渲染。已有应用沿用原有框架和包管理器，给已有工程加页面也遵循这一规则。
+
+| 目标 | 选择 |
+|---|---|
+| 全新独立应用 | 先按用户本次选择，再看个人偏好，缺省 pnpm |
+| 工作区中的新成员 | 沿用实际工作区声明、版本和锁文件 |
+| 已有工程 | 读取 `packageManager`、工作区、锁文件与 CI，识别 npm、pnpm、Yarn、Bun |
+| 多份锁文件、声明冲突或缺少依据 | 先复核项目文档和实际构建命令，不自动切换或删除文件 |
+
+可在 `~/.frontend-studio/preferences.json` 中增加 `"packageManager": "pnpm"`，也支持 `npm`、`yarn`、`bun`。升级旧版不改你的文件，缺少该字段时使用 pnpm。npx 只负责安装本技能。技能不会在安装时替其他项目装依赖或更换工具。
+
+在本仓库运行 `node cli/studio.mjs inspect .` 可以看到 npm 和本仓库的 package-lock.json。运行 `node cli/studio.mjs inspect ./my-app --new` 可以查看新工程的选择，两条命令均不会创建文件。详见[工程初始化规范](skills/frontend-studio/references/engineering.md)。
 
 ## 选布局、试风格
 
@@ -67,6 +83,8 @@ npx --yes skills@1.11.0 update frontend-studio -g -y
 
 ## 本地开发与测试
 
+本仓库用 npm 管理依赖。新项目集成测试另需 PATH 中可用的 pnpm，CI 使用 12.6.0。运行测试前可在仓库外执行 `pnpm --version` 确认已就绪。
+
 ```sh
 npm ci
 python -m pip install -r tests/requirements.txt
@@ -74,11 +92,12 @@ python -m playwright install chromium
 npm run bundle
 npm test
 npm run test:npx
+npm run test:project
 npm run test:ui
 ```
 
 `npm run bundle` 校验版本、图标、预设和引用，生成 dist/site、单文件图库、安装包及 SHA256SUMS.txt。npx 测试使用临时主目录、模拟旧版和本地 Git 提交，验证两种安装路径。浏览器检查 720 个画面组合及 120 个导出布局组合。发布后用 `npm run test:npx -- --public` 检查线上来源。
 
-主分支通过 GitHub Actions 测试后部署 Pages。维护者可手动运行工作流并选中 draft 生成待核对的 Release 草稿。
+新项目集成测试在临时目录调用 pnpm 创建真实 React 项目，验证锁文件重装、类型错误拦截、lint、生产构建和浏览器交互。主分支通过 GitHub Actions 测试后部署 Pages。维护者可手动运行工作流并选中 draft 生成待核对的 Release 草稿。
 
 项目采用 [MIT](LICENSE) 许可。[第三方声明](THIRD_PARTY_NOTICES.md)列出图库依赖。商标归各自权利人所有，本项目与示例品牌无隶属关系。
