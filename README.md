@@ -11,8 +11,10 @@
 需要 Node.js 20 或以上版本和 npx。下面用 GitHub Release 固定到 1.1.0，无需登录 GitHub。建议在普通用户权限下运行。安装前想查看变更，可在命令最后加 `--dry-run`。
 
 ```sh
-npx --yes --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/frontend-studio-1.1.0.tgz frontend-studio init
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/frontend-studio-1.1.0.tgz frontend-studio init
 ```
+
+[npm 12 的默认规则](https://blog.github.com/changelog/2026-06-24-upcoming-breaking-changes-for-npm-v12/)要求显式允许远程安装包。`--allow-remote=root` 仅用于本次命令直接指定的包，不改全局配置。旧版 npm 不识别这个参数时可去掉它。
 
 默认同时安装到 Codex 和 Claude Code。只装一个就追加 `--agent=codex` 或 `--agent=claude-code`，后续更新和诊断保持同一选择。安装完成后开一个新会话，输入「我想做个处理图片的网站」，观察它是否先问输入、操作和期望的结果。也可以直接写 `$frontend-studio`。不要用不带来源的 `npx frontend-studio`，本项目通过 GitHub 分发。
 

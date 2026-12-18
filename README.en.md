@@ -9,8 +9,10 @@ A Codex and Claude Code skill for turning user workflows into interfaces. Start 
 Use Node 20+ with npx. This command installs the release archive from GitHub. Append `--dry-run` to preview changes.
 
 ```sh
-npx --yes --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/frontend-studio-1.1.0.tgz frontend-studio init
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/frontend-studio-1.1.0.tgz frontend-studio init
 ```
+
+[npm 12](https://blog.github.com/changelog/2026-06-24-upcoming-breaking-changes-for-npm-v12/) requires an explicit opt-in for the top-level tarball. `--allow-remote=root` applies only to this command. On older versions that do not recognize the option, omit it.
 
 By default it installs both copies, under `~/.agents/skills` for Codex and `~/.claude/skills` for Claude Code. Use `--agent=codex` or `--agent=claude-code` for one client. The Codex setup merges a default routing block into the active user AGENTS.md or nonempty AGENTS.override.md and disables implicit use of frontend-design and frontend-ui-engineering when present under shared skills. It preserves unrelated instructions. Claude Code uses skill discovery. Start a new chat and ask for a website without naming a skill.
 

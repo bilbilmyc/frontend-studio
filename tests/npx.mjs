@@ -98,7 +98,9 @@ function standard(publicRepo=false){
   console.log('npx skills: '+(publicRepo?'public install and update check':'local Git upgrade 1.0.0 -> '+release)+' verified in both locations');
 }
 function hosted(){
-  const cli=(tar,...args)=>call(managed,profile,'--package='+tar,'frontend-studio',...args);
+  const npmMajor=Number(process.env.npm_config_user_agent?.match(/npm\/(\d+)/)?.[1]||0);
+  const allow=npmMajor>=12?['--allow-remote=root']:[];
+  const cli=(tar,...args)=>call(managed,profile,...allow,'--package='+tar,'frontend-studio',...args);
   const base='https://github.com/bilbilmyc/frontend-studio/releases/download/v'+release+'/frontend-studio-'+release+'.tgz';
   cli(base,'init');copies(managed,release);
   assert.match(cli(base,'update'),/up to date/);
