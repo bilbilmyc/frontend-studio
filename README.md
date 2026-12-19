@@ -1,6 +1,6 @@
 # Frontend Studio
 
-[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/studio.html) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/studio.html) · [更新日志](CHANGELOG.md)
 
 给 Codex 和 Claude Code 的前端设计技能。先问清人在页面上要完成什么，再选产品形态和视觉预设。项目用 DESIGN.md 记录已确认的选择，后续会话沿用。修一个按钮时只处理相关范围。
 
@@ -8,41 +8,68 @@
 
 ## 安装和更新
 
-需要 Node.js 20+ 和 npm，能访问 npm 与 GitHub。新电脑运行一次即可。
+需要 Node.js 20+、npm 和能访问 GitHub 的网络。打开终端，运行
 
 ```sh
-npx frontend-studio init
+npx frontend-studio install
 ```
 
-已经用配套安装器或旧版 GitHub Release 命令装过的设备，直接更新。
+按序号选择，回车接受当前默认项。最后会列出实际路径和调用方式，确认后才安装。输入 `q` 可取消。`init` 保留为同一向导的兼容入口。旧启动器若提示不认识 install，用 `npx frontend-studio@latest install` 刷新入口。
+
+| 选择 | 可选项 | 默认 |
+|---|---|---|
+| 安装目标 | Codex、Claude Code、两者 | Codex |
+| 安装范围 | 当前用户、当前项目 | 当前用户 |
+| 调用方式 | 按任务自动匹配、仅手动调用 | 自动匹配 |
+
+**安装、更新、回滚和卸载均不修改任何 AGENTS.md、AGENTS.override.md、CLAUDE.md 或其他技能。** 已有的全局规则保持原状，即使来自 1.2.0 或更早的安装器也不会自动清除或补回。旧参数 `--configure-only` 已移除。
+
+自动匹配允许客户端按任务选择技能，不保证优先触发。手动模式只更改本技能自己的声明，Codex 用 `$frontend-studio`，Claude Code 用 `/frontend-studio`。其他已有指令仍可能影响客户端行为。切换后请开新会话。
+
+### 安装位置
+
+| 客户端 | 当前用户 | 当前项目 |
+|---|---|---|
+| Codex | `~/.agents/skills/frontend-studio` | `.agents/skills/frontend-studio` |
+| Claude Code | `~/.claude/skills/frontend-studio` | `.claude/skills/frontend-studio` |
+
+项目范围使用最近的 Git 仓库根目录，非 Git 目录使用当前目录。确认前请核对路径。项目目录内只安装所选技能。用户级 Claude Code 支持 CLAUDE_CONFIG_DIR。测试时可用 FRONTEND_STUDIO_HOME 隔离个人配置。仅项目安装不会创建个人偏好文件。
+
+### 更新和管理
 
 ```sh
 npx frontend-studio update
 ```
 
-[npm 启动器](https://www.npmjs.com/package/frontend-studio)每次运行都会查询 [GitHub 最新正式版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，验证下载包的 SHA-256，再执行对应的安装器。即使 npx 使用缓存的启动器，也会重新查询技能版本。没有定时任务。首次出现 npx 安装提示时，请核对包名。使用 skills CLI 管理文件的设备请继续使用下方的 skills 更新命令。
+更新保留已安装的目标和各自的调用方式。若当前仓库有本机管理的项目安装，默认更新项目，否则更新当前用户。用 `--scope=user` 或 `--scope=project` 可以明确选择范围。只安装过一个客户端时，更新不会新增另一个。
 
-默认同时安装到 Codex 和 Claude Code。只装一个就追加 `--agent=codex` 或 `--agent=claude-code`，后续更新和诊断保持同一选择。安装完成后开一个新会话，输入「我想做个处理图片的网站」，观察它是否先问输入、操作和期望的结果。也可以直接写 `$frontend-studio`。
-
-| 操作 | 把命令末尾的 init 换为 |
+| 命令 | 用途 |
 |---|---|
-| 检查文件一致性、默认规则、个人偏好和可选的 Python 浏览器环境 | `doctor` |
-| 只读判断当前目录的包管理器 | `inspect .`。已确认的独立新目录用 `inspect ./my-app --new` |
-| 预览变更 | `init --dry-run` 或 `update --dry-run` |
-| 退回上一次安装器操作之前 | `restore` |
-| 撤销安装器管理过的全部变更 | `uninstall`。曾手动安装旧版的机器会恢复旧版 |
-| 对已有技能仅补 Codex 默认配置 | `init --configure-only --agent=codex` |
+| `npx frontend-studio doctor` | 核对安装内容、版本、范围和调用方式 |
+| `npx frontend-studio config` | 交互修改调用方式或个人偏好 |
+| `npx frontend-studio config --mode=manual --agent=codex` | 仅让选定范围的 Codex 副本改为手动 |
+| `npx frontend-studio config --set=packageManager=pnpm` | 修改个人新项目偏好 |
+| `npx frontend-studio inspect .` | 只读检查工程包管理器 |
+| `npx frontend-studio update --dry-run` | 预览将要更新的目标 |
+| `npx frontend-studio restore` | 回退所选范围内最近一次安装、版本更新或调用方式调整 |
+| `npx frontend-studio uninstall` | 选择范围与客户端并确认撤销。若原先存在手装旧版，会恢复原副本 |
 
-- Codex 安装到 `~/.agents/skills/frontend-studio`，Claude Code 安装到 `~/.claude/skills/frontend-studio`。支持 CODEX_HOME 与 CLAUDE_CONFIG_DIR。测试可设置 FRONTEND_STUDIO_HOME 将整个配置隔离到另一目录。
-- 选中 Codex 时，安装器保留原有说明，在用户 AGENTS.md 中合并[默认规则](skills/frontend-studio/assets/templates/codex-defaults.md)。存在非空 AGENTS.override.md 时改用该文件。仅当共享目录已安装 frontend-design 或 frontend-ui-engineering 时，才把它们的 Codex 隐式调用设置为关闭。Claude Code 依靠技能描述匹配，安装器不改 CLAUDE.md。
-- 初次安装会备份同名且可识别的旧版。备份和事务记录在 `~/.frontend-studio/`，只保存在本机。遇到链接、无法识别的目录、受管文件后续变更或备份损坏时会拒绝可能覆盖数据的操作。先查看错误和备份。restore 与 uninstall 按整次操作执行，支持 `--dry-run`，保留偏好与备份。
-- 个人设置在 `~/.frontend-studio/preferences.json`。可在几台设备之间自行复制这一文件。见[字段说明](skills/frontend-studio/references/preferences.md)。更新不覆盖偏好，不联网同步个人配置。项目已确认的规则优先。
-
-<details>
-<summary>需要固定到 1.2.0 时使用 GitHub Release 包</summary>
+要跳过交互，用明确参数和 `--yes`。示例为当前项目的两个客户端安装手动模式。
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/frontend-studio-1.2.0.tgz frontend-studio init
+npx frontend-studio install --agent=both --scope=project --mode=manual --yes
+```
+
+- `--agent=codex|claude-code|both`、`--scope=user|project`、`--mode=auto|manual`。用 `--dry-run` 代替 `--yes` 可只预览。非交互环境请显式传入选择，避免空输入取消安装。
+- 安装历史和备份保存在 `~/.frontend-studio/`，项目记录按本机绝对路径隔离。个人偏好在 `~/.frontend-studio/preferences.json`，见[字段说明](skills/frontend-studio/references/preferences.md)。跨设备复制个人偏好即可。卸载保留偏好与备份。
+- 如果旧版技能目录里还放了用户指令文件或嵌套技能，安装器会停止替换并保留原文件。修改过的受管副本也会受到保护。
+- [npm 启动器](https://www.npmjs.com/package/frontend-studio)每次运行查询 [GitHub 最新正式版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，核对 SHA-256 后才运行安装器。不会在后台更新。旧版配套安装器可直接升级。用 skills CLI 管理的目录请继续使用原有渠道。
+
+<details>
+<summary>需要固定到 1.3.0 时使用 GitHub Release 包</summary>
+
+```sh
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/frontend-studio-1.3.0.tgz frontend-studio install
 ```
 
 此命令直接使用指定发行包，适合复现特定版本。npm 12 的 `--allow-remote=root` 参数只用于本次远程包安装。旧版 npm 不支持时可以省略。安装器会拒绝直接降级。
@@ -58,7 +85,7 @@ npx --yes skills@1.11.0 add bilbilmyc/frontend-studio --skill frontend-studio -g
 npx --yes skills@1.11.0 update frontend-studio -g -y
 ```
 
-该命令跟随仓库默认分支。它不写 Codex 的全局规则，也不调整其他技能。可以额外用上面的 `init --configure-only --agent=codex` 补上规则，之后继续用 skills 升级技能文件。需要固定版本时优先使用对应版本的 Release 包。
+该命令跟随仓库默认分支，直接复制技能文件，不提供上面的选择向导和安装历史。
 
 ## 工程默认值
 

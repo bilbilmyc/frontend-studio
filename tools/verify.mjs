@@ -29,7 +29,7 @@ for(const f of ['README.md','README.en.md',root+'/SKILL.md']){
   assert.ok(source.includes('releases/download/v'+pkg.version+'/studio.html'),f);
   if(f.startsWith('README')){
     assert.ok(source.includes('v'+pkg.version+'/frontend-studio-'+pkg.version+'.tgz'),f);
-    for(const cmd of ['init','update'])assert.ok(source.includes('npx frontend-studio '+cmd),f);
+    for(const cmd of ['install','update'])assert.ok(source.includes('npx frontend-studio '+cmd),f);
   }
 }
 assert.equal(fs.readdirSync('skills').length,1);

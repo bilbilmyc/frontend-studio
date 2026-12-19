@@ -59,21 +59,26 @@ function checkInspector(cli,tar){
 }
 function previousRelease(file){
   const old=path.resolve(file);
-  assert.equal(createHash('sha256').update(fs.readFileSync(old)).digest('hex'),
-    'a4567294ea7f13d0dc3a951c1c21f63caffecaac6374a5a74c15705d58d9f908','Expected the published v1.1.0 release package');
+  const legacy={
+    'a4567294ea7f13d0dc3a951c1c21f63caffecaac6374a5a74c15705d58d9f908':'1.1.0',
+    'd83070de4322698d53c537e6801eb4e1cd480a752fb70707768ee13730c778bc':'1.2.0'
+  }[createHash('sha256').update(fs.readFileSync(old)).digest('hex')];
+  assert.ok(legacy,'Expected published v1.1.0 or v1.2.0 release');
   const current=pack(project);
   const cli=(tar,...args)=>call(managed,profile,'--package='+tar,'frontend-studio',...args);
-  cli(old,'init');copies(managed,'1.1.0');
+  cli(old,'init');copies(managed,legacy);
   const keep=[path.join(managed,'.frontend-studio','preferences.json'),path.join(managed,'.codex','AGENTS.md')];
   const snapshot=()=>keep.map(p=>fs.readFileSync(p));
+  write(keep[1],'User edited this file after install.\n');
   const original=snapshot();
   cli(current,'update');copies(managed,release);
   assert.deepEqual(snapshot(),original);
   checkInspector(cli,current);
   assert.match(cli(current,'doctor'),/New web projects: pnpm/);
-  cli(current,'restore');copies(managed,'1.1.0');
+  cli(current,'restore');copies(managed,legacy);
   assert.deepEqual(snapshot(),original);
-  console.log('Real v1.1.0 release -> '+release+' -> 1.1.0 verified in two agents. Preferences and routing preserved.');
+  cli(current,'uninstall','--yes');assert.deepEqual(snapshot(),original);
+  console.log('Real v'+legacy+' -> '+release+' -> '+legacy+' and uninstall verified. Preferences and edited rules preserved.');
 }
 function packaged(){
   fs.cpSync('cli',path.join(source,'cli'),{recursive:true});
@@ -82,7 +87,7 @@ function packaged(){
   write(path.join(source,skill,'VERSION'),'1.0.0\n');
   const old=pack(source),current=pack(project);
   const cli=(tar,...args)=>call(managed,profile,'--package='+tar,'frontend-studio',...args);
-  const installLog=cli(old,'init');
+  const installLog=cli(old,'install','--agent=both','--yes');
   assert.match(installLog,/Changed: codex, claude/);
   copies(managed,'1.0.0');
   const pref=path.join(managed,'.frontend-studio','preferences.json');
@@ -91,11 +96,19 @@ function packaged(){
   assert.equal(reader(pref),'{"language":"en"}');
   assert.match(cli(current,'doctor'),/verified/);
   checkInspector(cli,current);
-  assert.match(cli(current,'init'),/up to date/);
+  assert.match(cli(current,'init','--agent=both','--yes'),/up to date/);
   cli(current,'restore');copies(managed,'1.0.0');
-  cli(current,'uninstall');
+  cli(current,'uninstall','--yes');
   assert.ok(!fs.existsSync(path.join(managed,'.agents',skill)));
   assert.equal(reader(pref),'{"language":"en"}');
+  cli(old,'install','--agent=claude-code','--mode=manual','--yes');
+  cli(current,'update');
+  const upgraded=path.join(managed,'.claude',skill);
+  assert.equal(reader(path.join(upgraded,'VERSION')),release);
+  assert.match(reader(path.join(upgraded,'SKILL.md')),/^disable-model-invocation: true$/m);
+  assert.ok(!fs.existsSync(path.join(managed,'.agents',skill)));
+  assert.ok(!fs.existsSync(path.join(managed,'.codex','AGENTS.md')));
+  console.log('Single-client upgrade retained manual invocation and did not install Codex');
   console.log('npx tarballs: synthetic 1.0.0 -> '+release+', both agents, byte verification, preferences, doctor, repeat, restore, uninstall OK');
 }
 function standard(publicRepo=false){
@@ -131,11 +144,11 @@ function hosted(){
   const allow=npmMajor>=12?['--allow-remote=root']:[];
   const cli=(tar,...args)=>call(managed,profile,...allow,'--package='+tar,'frontend-studio',...args);
   const base='https://github.com/bilbilmyc/frontend-studio/releases/download/v'+release+'/frontend-studio-'+release+'.tgz';
-  cli(base,'init');copies(managed,release);
+  cli(base,'install','--agent=both','--yes');copies(managed,release);
   checkInspector(cli,base);
   assert.match(cli(base,'update'),/up to date/);
   assert.match(cli(base,'doctor'),/verified/);
-  console.log('Public release tarball: npx init/update/doctor OK');
+  console.log('Public release tarball: npx install/update/doctor OK');
 }
 try{
   if(process.argv.includes('--public')){hosted();standard(true)}

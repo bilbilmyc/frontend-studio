@@ -1,38 +1,37 @@
 # Frontend Studio
 
-[交互图库 / Gallery](https://bilbilmyc.github.io/frontend-studio/) · [中文文档](https://github.com/bilbilmyc/frontend-studio#readme) · [English](https://github.com/bilbilmyc/frontend-studio/blob/main/README.en.md) · [Releases](https://github.com/bilbilmyc/frontend-studio/releases/latest)
+[中文说明](https://github.com/bilbilmyc/frontend-studio#readme) · [English](https://github.com/bilbilmyc/frontend-studio/blob/main/README.en.md) · [Gallery](https://bilbilmyc.github.io/frontend-studio/) · [Releases](https://github.com/bilbilmyc/frontend-studio/releases/latest)
 
-给 Codex 和 Claude Code 的前端设计技能。通过真实任务选择产品布局、视觉预设和工程技术栈。内含六套风格、十种产品形态、设计手册、参考图与检查脚本。
+为 Codex 和 Claude Code 安装前端设计技能。需要 Node.js 20+、npm 和 GitHub 访问能力。
 
-## 安装与更新
-
-需要 Node.js 20+、npm 和可访问 GitHub 的网络。初次安装执行
+## 安装
 
 ```sh
-npx frontend-studio init
+npx frontend-studio install
 ```
 
-已通过配套安装器安装过的电脑，升级执行
+依次选择 Codex、Claude Code 或两者，当前用户或当前项目，自动匹配或仅手动调用。默认选择 Codex、当前用户、自动匹配。核对路径后确认，输入 `q` 退出。`init` 进入同一向导。
+
+安装、更新、回滚和卸载都不会修改 AGENTS.md、CLAUDE.md 或其他技能。旧版写过的配置保留原状。自动匹配允许客户端自行选择，手动模式在 Codex 用 `$frontend-studio`，在 Claude Code 用 `/frontend-studio`。
+
+## 更新
 
 ```sh
 npx frontend-studio update
 ```
 
-每次调用都会查询 [GitHub 最新稳定版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，验证发行包的 SHA-256，再运行对应安装器。npm 包的版本表示启动器自身。升级不需要修改命令中的版本号，也不会定时在后台运行。
-
-默认安装到 Codex 和 Claude Code，保留个人偏好，为 Codex 配置前端默认规则并备份变更。只装一个客户端时，在 init、update 和 doctor 后使用相同的 `--agent=codex` 或 `--agent=claude-code`。安装及更新前加 `--dry-run` 可预览变更。使用 skills CLI 管理技能文件的设备请沿用原更新渠道。
+每次调用检查 GitHub 最新正式版并验证 SHA-256。更新沿用已安装的客户端和调用方式。当前项目优先，使用 `--scope=user` 或 `--scope=project` 指定范围。安装历史与备份保存在 `~/.frontend-studio`。
 
 ```sh
-npx frontend-studio init --dry-run
 npx frontend-studio doctor
+npx frontend-studio config
 npx frontend-studio inspect .
 npx frontend-studio restore
+npx frontend-studio uninstall
 ```
 
 ## English
 
-Install with `npx frontend-studio init` and upgrade with `npx frontend-studio update`. This lightweight launcher fetches the latest stable GitHub release on each invocation, verifies the release asset digest, and runs its installer. Requires Node.js 20+, npm and access to GitHub. No background updates.
-
-By default both Codex and Claude Code get a copy. The installer merges default Codex frontend instructions and backs up managed changes. Use `--dry-run` to preview changes. `doctor` checks the installation. `restore` reverses the most recent managed change. See the [full instructions](https://github.com/bilbilmyc/frontend-studio/blob/main/README.en.md) for pinned versions and details.
+Run `npx frontend-studio install` and select the client, user or project scope, and automatic or manual invocation. Use `npx frontend-studio update` to keep the same choices. The launcher checks the latest stable GitHub release and verifies its package digest. No global instructions or other skills are changed. See the [full guide](https://github.com/bilbilmyc/frontend-studio/blob/main/README.en.md) for unattended installation and rollback.
 
 MIT © bilbilmyc

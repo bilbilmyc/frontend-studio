@@ -29,6 +29,6 @@ python scripts/export_style.py --preset linear --tokens-only --out "<project>/sr
 
 ## 持久化
 
-首次建立项目规范时优先更新已有记录。没有记录时可按 [设计摘要](../assets/templates/DESIGN.md) 保存关键选择，在工程约定允许时将 [短入口](../assets/templates/AGENTS-snippet.md) 合入项目 AGENTS.md。保留原文，替换正确路径，避免重复。保持本任务边界，纯咨询、临时原型、单控件修复不要额外写项目治理文件。用户明确指定自包含单文件时不附带额外工程。
+首次建立项目规范时优先更新已有记录。没有记录时可按 [设计摘要](../assets/templates/DESIGN.md) 保存关键选择。只有用户明确要求添加项目指令时才参考[短入口](../assets/templates/AGENTS-snippet.md)，不要主动修改任何 AGENTS.md 或其他技能。纯咨询、临时原型、单控件修复不要额外写项目治理文件。用户明确指定自包含单文件时不附带额外工程。
 
 保存确认过的截图和真实变量路径，区分用户指定与推荐，标注局部覆盖范围。应用只读取项目自身文件，不在运行时依赖全局技能目录。下次继续开发时遵循项目已采纳的版本。升级、迁移或改变全局主题需要对应任务范围。

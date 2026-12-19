@@ -11,10 +11,12 @@ const repository='bilbilmyc/frontend-studio';
 const endpoint='https://api.github.com/repos/'+repository+'/releases/latest';
 const maxBytes=64*1024*1024;
 const usage=[
-  'npx frontend-studio init|update [--agent=codex|claude-code|both] [--configure-only] [--dry-run]',
-  'npx frontend-studio doctor [--agent=codex|claude-code|both]',
+  'npx frontend-studio install (alias: init) [--agent=codex|claude-code|both] [--scope=user|project] [--mode=auto|manual] [--yes] [--dry-run]',
+  'npx frontend-studio update|doctor [--scope=user|project] [--agent=codex|claude-code|both]',
+  'npx frontend-studio config [--scope=user|project] [--agent=codex|claude-code|both] [--mode=auto|manual] | --set=key=value',
   'npx frontend-studio inspect <directory> [--new] [--manager=pnpm|npm|yarn|bun]',
-  'npx frontend-studio restore|uninstall [--dry-run]',
+  'npx frontend-studio uninstall [--agent=codex|claude-code|both] [--scope=user|project] [--yes] [--dry-run]',
+  'npx frontend-studio restore [--scope=user|project] [--dry-run]',
   'https://github.com/'+repository
 ].join('\n');
 
@@ -102,11 +104,13 @@ export function runPackage(release,data,args){
 export async function main(args){
   const [command='help']=args;
   if(['help','-h','--help'].includes(command)){console.log(usage);return 0}
-  if(!['init','update','doctor','inspect','restore','uninstall','--version','-v','version'].includes(command)){
+  if(!['install','init','update','config','doctor','inspect','restore','uninstall','--version','-v','version'].includes(command)){
     console.error(usage);return 2;
   }
   const release=await latest();
   if(['--version','-v','version'].includes(command)){console.log(release.version);return 0}
+  if(release.version.localeCompare('1.3.0','en',{numeric:true})<0)
+    throw Error('This launcher requires Frontend Studio 1.3.0 or newer. Check the latest GitHub release.');
   if(command!=='inspect')console.error('Frontend Studio · latest stable v'+release.version);
   return runPackage(release,await download(release),args);
 }

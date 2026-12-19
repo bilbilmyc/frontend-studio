@@ -68,38 +68,60 @@ try{
     server.listen(0,'127.0.0.1');await once(server,'listening');
     env.npm_config_registry='http://127.0.0.1:'+server.address().port+'/';
   }else env.npm_config_registry='https://registry.npmjs.org/';
+  const instructions=path.join(home,'.codex','AGENTS.md');
   if(previous){
     const first=fs.readFileSync(previous);
-    assert.equal(createHash('sha256').update(first).digest('hex'),'a4567294ea7f13d0dc3a951c1c21f63caffecaac6374a5a74c15705d58d9f908');
-    // Only the first invocation receives a fixture for the older GitHub release.
-    const hook=path.join(tmp,'old.mjs');
-    const name='frontend-studio-1.1.0.tgz';
-    const asset={name,size:first.length,digest:'sha256:'+createHash('sha256').update(first).digest('hex'),
-      browser_download_url:'https://github.com/bilbilmyc/frontend-studio/releases/download/v1.1.0/'+name};
-    const meta={tag_name:'v1.1.0',draft:false,prerelease:false,assets:[asset]};
+    assert.equal(createHash('sha256').update(first).digest('hex'),'d83070de4322698d53c537e6801eb4e1cd480a752fb70707768ee13730c778bc');
+    await run(npx,'--yes','--package='+previous,'frontend-studio','init');
+    verify('1.2.0');
+    fs.writeFileSync(instructions,'Keep edited rules byte for byte.\n');
+  }
+  if(!isPublic){
+    // Stage the candidate GitHub asset locally while running the real launcher via npx.
+    const hook=path.join(tmp,'release.mjs');
+    const name='frontend-studio-'+version+'.tgz';
+    const tar=path.resolve('dist',name);
+    const bytes=fs.readFileSync(tar);
+    const asset={name,size:bytes.length,digest:'sha256:'+createHash('sha256').update(bytes).digest('hex'),
+      browser_download_url:'https://github.com/bilbilmyc/frontend-studio/releases/download/v'+version+'/'+name};
+    const meta={tag_name:'v'+version,draft:false,prerelease:false,assets:[asset]};
     fs.writeFileSync(hook,[
       "import fs from 'node:fs';const fetch=globalThis.fetch;",
       "globalThis.fetch=(url,opts)=>{",
       "if(url==='https://api.github.com/repos/bilbilmyc/frontend-studio/releases/latest')return Promise.resolve(Response.json("+JSON.stringify(meta)+"));",
-      "if(url==="+JSON.stringify(asset.browser_download_url)+")return Promise.resolve(new Response(fs.readFileSync("+JSON.stringify(previous)+")));",
+      "if(url==="+JSON.stringify(asset.browser_download_url)+")return Promise.resolve(new Response(fs.readFileSync("+JSON.stringify(tar)+")));",
       "return fetch(url,opts)};"
     ].join('\n'));
     env.NODE_OPTIONS='--import='+pathToFileURL(hook).href;
-    await invoke('init');verify('1.1.0');
-    delete env.NODE_OPTIONS;
-    console.log('Initial install using the real v1.1.0 archive and simulated old release metadata OK');
-  }else{await invoke('init');verify(version)}
+  }
+  if(!previous){
+    await invoke('install','--yes','--agent=both','--scope=user','--mode=auto');verify(version);
+    assert.ok(!fs.existsSync(instructions));
+  }
   const pref=path.join(home,'.frontend-studio','preferences.json');
   fs.writeFileSync(pref,'{"packageManager":"bun"}');
-  const rules=fs.readFileSync(path.join(home,'.codex','AGENTS.md'));
+  const rules=()=>fs.existsSync(instructions)?fs.readFileSync(instructions):null;
+  const original=rules();
   await invoke('update');verify(version);
   assert.equal(fs.readFileSync(pref,'utf8'),'{"packageManager":"bun"}');
-  assert.deepEqual(fs.readFileSync(path.join(home,'.codex','AGENTS.md')),rules);
-  assert.match(await invoke('init'),/up to date/);
+  assert.deepEqual(rules(),original);
+  assert.match(await invoke('init','--yes','--agent=both'),/up to date/);
+  assert.deepEqual(rules(),original);
   assert.equal(JSON.parse(await invoke('inspect','.')).manager,'npm');
   assert.match(await invoke('doctor'),/verified/);
   assert.deepEqual(fs.readdirSync(cwd),['package-lock.json']);
-  console.log(isPublic?'Public npm':'Test registry','+ GitHub latest v'+version+': npx frontend-studio init, update, repeat, inspect, doctor OK');
+  await invoke('install','--scope=project','--mode=manual','--agent=claude-code','--yes');
+  const dest=path.join(cwd,'.claude/skills/frontend-studio/SKILL.md');
+  assert.match(fs.readFileSync(dest,'utf8'),/disable-model-invocation: true/);
+  await invoke('update');
+  assert.match(fs.readFileSync(dest,'utf8'),/disable-model-invocation: true/);
+  await invoke('config','--mode=auto');
+  assert.doesNotMatch(fs.readFileSync(dest,'utf8'),/disable-model-invocation: true/);
+  await invoke('uninstall','--scope=project','--yes');
+  assert.ok(!fs.existsSync(dest)&&!fs.existsSync(path.join(cwd,'AGENTS.md')));
+  assert.deepEqual(rules(),original);
+  verify(version);
+  console.log(isPublic?'Public npm + GitHub':'Local candidate via npx','v'+version+': install, init, update, config, inspect, doctor, project uninstall OK');
 }finally{
   server?.close();
   assert.equal(path.dirname(fs.realpathSync(tmp)),root);

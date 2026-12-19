@@ -1,5 +1,12 @@
 # 更新记录
 
+## 1.3.0
+
+- `npx frontend-studio install` 提供客户端、范围、调用方式和最终确认，`init` 兼容旧命令。可使用 `--yes` 或 `--dry-run` 自动安装或预览。
+- 安装、更新、回滚和卸载仅管理本技能。移除全局规则写入和其他技能策略调整。保留旧版已存在的规则，不再支持 `--configure-only`。
+- `update` 继承实际安装选择。`config` 可以设置调用方式和个人偏好。`uninstall` 可按范围、客户端撤销安装。
+- 增加项目安装、两种客户端的手动模式、历史兼容和 npm 发布前验证。
+
 ## npm 启动器 1.2.0
 
 - 新增 `npx frontend-studio init` 和 `npx frontend-studio update`。每次调用查询 GitHub 最新正式版并核对发行包摘要。保留原有安装目录、偏好文件和回滚记录。

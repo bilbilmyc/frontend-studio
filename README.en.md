@@ -1,34 +1,42 @@
 # Frontend Studio
 
-[中文](README.md) · [Interactive gallery](https://bilbilmyc.github.io/frontend-studio/?lang=en) · [Download offline gallery](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/studio.html)
+[中文](README.md) · [Interactive gallery](https://bilbilmyc.github.io/frontend-studio/?lang=en) · [Download offline gallery](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/studio.html)
 
 A Codex and Claude Code skill for turning user workflows into interfaces. Start with the main action, choose one of ten page types independently of six visual presets, and keep project decisions in DESIGN.md. The skill uses the user's language. The reference guides are in Chinese. The gallery supports English and Chinese, light and dark appearances, and smaller viewports.
 
 ## Install and update
 
-Use Node.js 20+ with npm and access to GitHub. On a new machine run
+Use Node.js 20+ and npm with access to GitHub. Run the interactive installer in your terminal.
 
 ```sh
-npx frontend-studio init
+npx frontend-studio install
 ```
 
-To update a managed installation, including one from a previous GitHub installer, run
+Select the client (Codex, Claude Code or both), scope (user or current project), and invocation (automatic or manual). The defaults are Codex, user scope and automatic matching. Check the paths before confirming. Enter `q` to cancel. `init` opens the same wizard. If an older cached launcher does not recognize install, run `npx frontend-studio@latest install`.
+
+The installer, updater, rollback and removal commands leave AGENTS.md, AGENTS.override.md, CLAUDE.md and other skills alone. Earlier global rules stay in place. Automatic matching lets the client choose this skill without giving it priority. In manual mode, invoke `$frontend-studio` in Codex or `/frontend-studio` in Claude Code. Independent user instructions can still affect selection.
+
+User copies go under `~/.agents/skills` or `~/.claude/skills`. Project copies use `.agents/skills` or `.claude/skills` at the nearest Git root, falling back to the current directory. The personal history and backups stay under `~/.frontend-studio`. A project-only install leaves personal preferences untouched.
 
 ```sh
 npx frontend-studio update
 ```
 
-The [npm launcher](https://www.npmjs.com/package/frontend-studio) checks the latest stable GitHub release on each invocation and verifies the package digest before running the installer. A cached launcher also checks for a new release. No background service is installed. Use `--dry-run` to preview changes. Keep using the skills CLI for copies managed by that tool.
+Updates preserve each managed client's invocation mode. A managed project takes precedence in its directory. Use `--scope=user` or `--scope=project` to choose explicitly. `doctor` verifies the installation, `config` edits the skill's own mode or personal preferences, `restore` reverses the last managed install or update, and `uninstall` prompts for the scope and client. The old `--configure-only` option has been removed.
 
-By default it installs both copies, under `~/.agents/skills` for Codex and `~/.claude/skills` for Claude Code. Use `--agent=codex` or `--agent=claude-code` for one client. The Codex setup merges a default routing block into the active user AGENTS.md or nonempty AGENTS.override.md and disables implicit use of frontend-design and frontend-ui-engineering when present under shared skills. It preserves unrelated instructions. Claude Code uses skill discovery. Start a new chat and ask for a website without naming a skill.
-
-Replace the final `init` with `doctor` to inspect the installation. For upgrades keep the same agent choice. `restore` rolls back the last managed transaction. `uninstall` reverses all managed transactions, including restoring any prior version. Backups and preferences stay under `~/.frontend-studio`. Check any conflicts before proceeding. Copy just `preferences.json` across devices. There is no automatic preference sync.
-
-<details>
-<summary>Pin the installer to version 1.2.0</summary>
+For unattended use specify `--agent=codex|claude-code|both`, `--scope=user|project`, `--mode=auto|manual` and `--yes`. Use `--dry-run` to preview. For example
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/frontend-studio-1.2.0.tgz frontend-studio init
+npx frontend-studio install --agent=both --scope=project --mode=manual --yes
+```
+
+The [npm launcher](https://www.npmjs.com/package/frontend-studio) checks the latest stable GitHub release on each invocation and verifies its SHA-256 digest. Keep using the skills CLI for copies it manages.
+
+<details>
+<summary>Pin the installer to version 1.3.0</summary>
+
+```sh
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/frontend-studio-1.3.0.tgz frontend-studio install
 ```
 
 Older npm versions that do not recognize `--allow-remote=root` can omit it.
@@ -37,7 +45,7 @@ Older npm versions that do not recognize `--allow-remote=root` can omit it.
 
 ## Skill files only
 
-Use Git and the following commands if you prefer the skills CLI. This channel follows the default branch and leaves global settings alone. Use one updater per directory. The optional `init --configure-only --agent=codex` command adds routing for a preinstalled skill.
+Use Git and the following commands if you prefer the skills CLI. This channel follows the default branch and leaves global settings alone. Use one updater per directory.
 
 ```sh
 npx --yes skills@1.11.0 add bilbilmyc/frontend-studio --skill frontend-studio -g -a codex -a claude-code --copy -y

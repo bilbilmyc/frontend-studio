@@ -45,3 +45,8 @@ test('invalid metadata, failed downloads and tampered bytes stop before install'
   globalThis.fetch.mock.mockImplementation(async()=>new Response('',{status:403}));
   await assert.rejects(main(['update']),/GitHub HTTP 403/);
 });
+test('mutating commands cannot fall back to the legacy global-rule installer',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>Response.json(sample('1.2.0')));
+  for(const cmd of ['install','init','update','config','uninstall','restore'])
+    await assert.rejects(main([cmd]),/1\.3\.0 or newer/);
+});
