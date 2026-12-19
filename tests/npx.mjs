@@ -61,12 +61,15 @@ function previousRelease(file){
   const old=path.resolve(file);
   const legacy={
     'a4567294ea7f13d0dc3a951c1c21f63caffecaac6374a5a74c15705d58d9f908':'1.1.0',
-    'd83070de4322698d53c537e6801eb4e1cd480a752fb70707768ee13730c778bc':'1.2.0'
+    'd83070de4322698d53c537e6801eb4e1cd480a752fb70707768ee13730c778bc':'1.2.0',
+    '052980ff64aa27119e5702d9807e502edac98452a6d92055b7a85b35d5928ebd':'1.3.0'
   }[createHash('sha256').update(fs.readFileSync(old)).digest('hex')];
-  assert.ok(legacy,'Expected published v1.1.0 or v1.2.0 release');
+  assert.ok(legacy,'Expected a known published release');
   const current=pack(project);
   const cli=(tar,...args)=>call(managed,profile,'--package='+tar,'frontend-studio',...args);
-  cli(old,'init');copies(managed,legacy);
+  if(legacy==='1.3.0')cli(old,'install','--yes','--agent=both');
+  else cli(old,'init');
+  copies(managed,legacy);
   const keep=[path.join(managed,'.frontend-studio','preferences.json'),path.join(managed,'.codex','AGENTS.md')];
   const snapshot=()=>keep.map(p=>fs.readFileSync(p));
   write(keep[1],'User edited this file after install.\n');

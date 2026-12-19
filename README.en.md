@@ -1,6 +1,6 @@
 # Frontend Studio
 
-[中文](README.md) · [Interactive gallery](https://bilbilmyc.github.io/frontend-studio/?lang=en) · [Download offline gallery](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/studio.html)
+[中文](README.md) · [Interactive gallery](https://bilbilmyc.github.io/frontend-studio/?lang=en) · [Download offline gallery](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/studio.html)
 
 A Codex and Claude Code skill for turning user workflows into interfaces. Start with the main action, choose one of ten page types independently of six visual presets, and keep project decisions in DESIGN.md. The skill uses the user's language. The reference guides are in Chinese. The gallery supports English and Chinese, light and dark appearances, and smaller viewports.
 
@@ -12,7 +12,13 @@ Use Node.js 20+ and npm with access to GitHub. Run the interactive installer in 
 npx frontend-studio install
 ```
 
-Select the client (Codex, Claude Code or both), scope (user or current project), and invocation (automatic or manual). The defaults are Codex, user scope and automatic matching. Check the paths before confirming. Enter `q` to cancel. `init` opens the same wizard. If an older cached launcher does not recognize install, run `npx frontend-studio@latest install`.
+On the first run, confirm the npx prompt with `y`. The launcher shows five stages covering the environment, release lookup, transfer or cache reuse, SHA-256 verification and unpacking, and the wizard. If an older cached launcher only prints `latest stable`, run `npx frontend-studio@latest install`.
+
+Select the client (Codex, Claude Code or both), scope (user or current project), and invocation (automatic or manual). The defaults are Codex, user scope and automatic matching. Check the paths before confirming. Enter `q` to cancel. `init` opens the same wizard.
+
+Downloads show bytes in MB and percentage. Temporary failures during release lookup or transfer get up to three attempts per stage. Interrupted downloads restart from zero. A retry never repeats installation. Check access to `api.github.com`, `github.com` and `release-assets.githubusercontent.com` if retries fail.
+
+`install`, `init` and `update` cache verified archives under `~/.frontend-studio/cache/` unless previewing. Online runs compare size and SHA-256 against GitHub before reuse and replace corrupt downloads. Cancelling the wizard keeps this cache. If both the npm launcher and a verified archive are already cached, use `npx --offline frontend-studio install --offline`. The two flags keep npx and the launcher offline respectively. The launcher displays the cached version and stops if verification fails. The first install requires network access.
 
 The installer, updater, rollback and removal commands leave AGENTS.md, AGENTS.override.md, CLAUDE.md and other skills alone. Earlier global rules stay in place. Automatic matching lets the client choose this skill without giving it priority. In manual mode, invoke `$frontend-studio` in Codex or `/frontend-studio` in Claude Code. Independent user instructions can still affect selection.
 
@@ -30,13 +36,13 @@ For unattended use specify `--agent=codex|claude-code|both`, `--scope=user|proje
 npx frontend-studio install --agent=both --scope=project --mode=manual --yes
 ```
 
-The [npm launcher](https://www.npmjs.com/package/frontend-studio) checks the latest stable GitHub release on each invocation and verifies its SHA-256 digest. Keep using the skills CLI for copies it manages.
+The [npm launcher](https://www.npmjs.com/package/frontend-studio) checks the latest stable GitHub release when online and verifies its SHA-256 digest. Keep using the skills CLI for copies it manages.
 
 <details>
-<summary>Pin the installer to version 1.3.0</summary>
+<summary>Pin the installer to version 1.4.0</summary>
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/frontend-studio-1.3.0.tgz frontend-studio install
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/frontend-studio-1.4.0.tgz frontend-studio install
 ```
 
 Older npm versions that do not recognize `--allow-remote=root` can omit it.

@@ -6,6 +6,7 @@ const pkg=JSON.parse(fs.readFileSync('package.json'));
 const launcher=JSON.parse(fs.readFileSync('launcher/package.json'));
 assert.ok(pkg.private);
 assert.equal(launcher.name,pkg.name);
+assert.equal(launcher.version,pkg.version);
 assert.equal(launcher.bin['frontend-studio'],'launch.mjs');
 assert.equal(fs.readFileSync('launcher/LICENSE','utf8'),fs.readFileSync('LICENSE','utf8'));
 const root='skills/frontend-studio';

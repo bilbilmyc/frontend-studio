@@ -1,7 +1,7 @@
 ---
 name: frontend-studio
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 description: "前端设计访谈、工程初始化与实现。适用于新建网站、Web 工具、桌面界面、工作台、管理后台，也适用于已有项目的页面开发、重设计和 UI 修复。按真实任务选布局和视觉，识别包管理器，沿用已有技术栈并验证核心路径。纯后端和无关脚本不触发。"
 ---
 
@@ -35,7 +35,7 @@ description: "前端设计访谈、工程初始化与实现。适用于新建网
 ## 2. 分开选择布局和视觉
 
 1. 按 [十种产品形态](references/layouts.md) 分配主区域、常用操作、上下文操作、低频入口和空间不足时的顺序。内部、高频、批量或名称里有“管理”都不足以单独判定后台。每个页面可以有自己的形态。
-2. 按 [视觉与组件规范](references/styles.md) 选一套主预设。先尊重现有品牌、用户认可的参考和项目实现。说明推荐的具体理由。只在有真实取舍时加一个备选。需要直观看区别时可提供 [在线交互图库](https://bilbilmyc.github.io/frontend-studio/)、[离线图库下载](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/studio.html) 和 [六版原型总览](assets/screenshots/overview.jpg)。用图像查看工具看选中的单张截图。不要为每个需求重建六个版本。
+2. 按 [视觉与组件规范](references/styles.md) 选一套主预设。先尊重现有品牌、用户认可的参考和项目实现。说明推荐的具体理由。只在有真实取舍时加一个备选。需要直观看区别时可提供 [在线交互图库](https://bilbilmyc.github.io/frontend-studio/)、[离线图库下载](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/studio.html) 和 [六版原型总览](assets/screenshots/overview.jpg)。用图像查看工具看选中的单张截图。不要为每个需求重建六个版本。
 3. 确认或继承用户期望的配色、密度、语言、外观与设备范围。按 [主题与语言](references/preferences.md) 落地。只启用产品需要的能力。不要把图库的切换面板、演示数据、品牌或装饰复制到产品。
 4. 方向收敛时用简短摘要或线框表达“谁完成什么、首屏主体、各区功能、视觉和设备、哪些收起、怎么验收”。决策完整且获准开发后继续，无需第二次确认。只要方案则停在摘要。
 

@@ -1,11 +1,11 @@
 {
   "name": "frontend-studio",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Install or update the latest stable Frontend Studio design skill for Codex and Claude Code",
   "type": "module",
   "license": "MIT",
   "bin": { "frontend-studio": "launch.mjs" },
-  "files": ["launch.mjs"],
+  "files": ["launch.mjs", "release.mjs", "cache.mjs"],
   "engines": { "node": ">=20" },
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "repository": { "type": "git", "url": "git+https://github.com/bilbilmyc/frontend-studio.git", "directory": "launcher" },

@@ -27,9 +27,11 @@ const isPublic=process.argv.includes('--public');
 const previous=process.argv.includes('--previous')?path.resolve(process.argv[process.argv.indexOf('--previous')+1]):null;
 const version=JSON.parse(fs.readFileSync('package.json')).version;
 const options={env,cwd,timeout:120000,windowsHide:true};
+let progress='';
 const run=async (bin,...args)=>{
   try{
     const r=await exec(process.execPath,[bin,...args],options);
+    progress=r.stderr;
     return r.stdout;
   }catch(e){throw Error((e.stdout||'')+'\n'+(e.stderr||e.message))}
 };
@@ -71,9 +73,15 @@ try{
   const instructions=path.join(home,'.codex','AGENTS.md');
   if(previous){
     const first=fs.readFileSync(previous);
-    assert.equal(createHash('sha256').update(first).digest('hex'),'d83070de4322698d53c537e6801eb4e1cd480a752fb70707768ee13730c778bc');
-    await run(npx,'--yes','--package='+previous,'frontend-studio','init');
-    verify('1.2.0');
+    const old={
+      'd83070de4322698d53c537e6801eb4e1cd480a752fb70707768ee13730c778bc':'1.2.0',
+      '052980ff64aa27119e5702d9807e502edac98452a6d92055b7a85b35d5928ebd':'1.3.0'
+    }[createHash('sha256').update(first).digest('hex')];
+    assert.ok(old);
+    const setup=old==='1.3.0'?['install','--yes','--agent=both']:['init'];
+    await run(npx,'--yes','--package='+previous,'frontend-studio',...setup);
+    verify(old);
+    fs.mkdirSync(path.dirname(instructions),{recursive:true});
     fs.writeFileSync(instructions,'Keep edited rules byte for byte.\n');
   }
   if(!isPublic){
@@ -88,6 +96,8 @@ try{
     fs.writeFileSync(hook,[
       "import fs from 'node:fs';const fetch=globalThis.fetch;",
       "globalThis.fetch=(url,opts)=>{",
+      "if(process.env.TEST_NO_GITHUB && String(url).includes('github.com'))throw Error('Unexpected network access');",
+      "if(process.env.TEST_TRUNCATED && url==="+JSON.stringify(asset.browser_download_url)+")return Promise.resolve(new Response('short'));",
       "if(url==='https://api.github.com/repos/bilbilmyc/frontend-studio/releases/latest')return Promise.resolve(Response.json("+JSON.stringify(meta)+"));",
       "if(url==="+JSON.stringify(asset.browser_download_url)+")return Promise.resolve(new Response(fs.readFileSync("+JSON.stringify(tar)+")));",
       "return fetch(url,opts)};"
@@ -95,7 +105,18 @@ try{
     env.NODE_OPTIONS='--import='+pathToFileURL(hook).href;
   }
   if(!previous){
+    if(!isPublic){
+      env.TEST_TRUNCATED='1';
+      await assert.rejects(invoke('install','--yes'),err=>{
+        assert.match(err.message,/2\/3[\s\S]*3\/3[\s\S]*下载安装包失败/);
+        assert.doesNotMatch(err.message,/\[5\/5\]/);
+        return true;
+      });
+      delete env.TEST_TRUNCATED;
+      for(const item of ['.agents','.claude','.frontend-studio'])assert.ok(!fs.existsSync(path.join(home,item)));
+    }
     await invoke('install','--yes','--agent=both','--scope=user','--mode=auto');verify(version);
+    assert.match(progress,/\[1\/5\][\s\S]*\[2\/5\][\s\S]*\[3\/5\][\s\S]*100%[\s\S]*\[4\/5\].*SHA-256[\s\S]*\[5\/5\]/);
     assert.ok(!fs.existsSync(instructions));
   }
   const pref=path.join(home,'.frontend-studio','preferences.json');
@@ -103,11 +124,28 @@ try{
   const rules=()=>fs.existsSync(instructions)?fs.readFileSync(instructions):null;
   const original=rules();
   await invoke('update');verify(version);
+  if(!previous)assert.match(progress,/复用本地缓存/);
   assert.equal(fs.readFileSync(pref,'utf8'),'{"packageManager":"bun"}');
   assert.deepEqual(rules(),original);
+  env.TEST_NO_GITHUB='1';
+  await run(npx,'--offline','frontend-studio','update','--offline');
+  assert.match(progress,/离线模式[\s\S]*复用本地缓存/);
+  delete env.TEST_NO_GITHUB;
+  if(!isPublic){
+    const cached=path.join(home,'.frontend-studio','cache','frontend-studio-'+version+'.tgz');
+    const bytes=fs.readFileSync(cached);
+    fs.writeFileSync(cached,Buffer.alloc(bytes.length));
+    await assert.rejects(invoke('update','--offline'),/校验失败/);
+    await invoke('update');
+    assert.match(progress,/重新下载[\s\S]*100%/);
+    assert.deepEqual(fs.readFileSync(cached),bytes);
+  }
   assert.match(await invoke('init','--yes','--agent=both'),/up to date/);
   assert.deepEqual(rules(),original);
   assert.equal(JSON.parse(await invoke('inspect','.')).manager,'npm');
+  assert.doesNotMatch(progress,/\[1\/5\]/);
+  assert.equal((await invoke('--version')).trim(),version);
+  assert.doesNotMatch(progress,/\[1\/5\]/);
   assert.match(await invoke('doctor'),/verified/);
   assert.deepEqual(fs.readdirSync(cwd),['package-lock.json']);
   await invoke('install','--scope=project','--mode=manual','--agent=claude-code','--yes');

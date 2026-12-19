@@ -200,6 +200,7 @@ function transact(p,plans,entries,remember,dry){
   try{
     for(const plan of plans){
       const {key,before,source,edits,after}=plan;
+      log('  ['+(items.length+1)+'/'+plans.length+'] 正在准备并校验 '+labels[key]+' 的文件…');
       const target=p.targets[key];
       guard(target);
       if(hashTree(target)!==before)fail('Concurrent change: '+target);
@@ -463,9 +464,11 @@ async function run(){
   if(command==='install'&&wizard)await confirm('安装',true);
   if(command==='config'&&rl)await confirm('修改调用方式',true);
   install(p,entries,selected,opts);
+  if(!dry&&['install','update'].includes(command))
+    log('Frontend Studio '+version+' · '+(command==='install'?'安装完成，请打开新会话。':'更新检查完成。'));
 }
 try{await run()}
 catch(error){
-  if(error===cancel){log('\n已取消，未写入任何文件。');process.exitCode=0}
+  if(error===cancel){log('\n已取消，未更改技能或配置。');process.exitCode=0}
   else{console.error(error.message);process.exitCode=1}
 }finally{rl?.close()}

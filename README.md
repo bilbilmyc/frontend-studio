@@ -1,6 +1,6 @@
 # Frontend Studio
 
-[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/studio.html) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/studio.html) · [更新日志](CHANGELOG.md)
 
 给 Codex 和 Claude Code 的前端设计技能。先问清人在页面上要完成什么，再选产品形态和视觉预设。项目用 DESIGN.md 记录已确认的选择，后续会话沿用。修一个按钮时只处理相关范围。
 
@@ -14,7 +14,9 @@
 npx frontend-studio install
 ```
 
-按序号选择，回车接受当前默认项。最后会列出实际路径和调用方式，确认后才安装。输入 `q` 可取消。`init` 保留为同一向导的兼容入口。旧启动器若提示不认识 install，用 `npx frontend-studio@latest install` 刷新入口。
+第一次运行时，npx 可能询问 `Ok to proceed? (y)`，输入 `y` 回车即可下载启动器。随后会显示运行环境、版本检查、下载或复用缓存、SHA-256 校验与解包、启动向导这五步。若只看到旧版的 `latest stable` 提示，下次可用 `npx frontend-studio@latest install` 刷新启动器。
+
+在向导里按序号选择，回车接受当前默认项。最后会列出实际路径和调用方式，确认后才安装。输入 `q` 可取消。`init` 保留为同一向导的兼容入口。
 
 | 选择 | 可选项 | 默认 |
 |---|---|---|
@@ -25,6 +27,20 @@ npx frontend-studio install
 **安装、更新、回滚和卸载均不修改任何 AGENTS.md、AGENTS.override.md、CLAUDE.md 或其他技能。** 已有的全局规则保持原状，即使来自 1.2.0 或更早的安装器也不会自动清除或补回。旧参数 `--configure-only` 已移除。
 
 自动匹配允许客户端按任务选择技能，不保证优先触发。手动模式只更改本技能自己的声明，Codex 用 `$frontend-studio`，Claude Code 用 `/frontend-studio`。其他已有指令仍可能影响客户端行为。切换后请开新会话。
+
+### 下载、重试和离线使用
+
+下载时会显示已收到的 MB 数和百分比，等待较久时也会显示耗时。版本查询和安装包下载遇到超时、断流、临时限流或服务端故障时，每步最多尝试 3 次。断流后从头下载，只在校验通过后启动安装器。网络重试不会重复执行安装。若报错，请根据提示检查 `api.github.com`、`github.com` 或 `release-assets.githubusercontent.com` 的访问情况。
+
+`install`、`init` 和 `update` 会把校验过的发行包存到 `~/.frontend-studio/cache/`，预览时不写入。在线运行会重新查询正式版，对照 GitHub 提供的大小和 SHA-256 复核文件，匹配时直接复用，损坏时重新下载。取消向导会保留下载缓存，技能与配置不变。
+
+本机已缓存 npm 启动器和发行包时，断网也可运行
+
+```sh
+npx --offline frontend-studio install --offline
+```
+
+第一个 `--offline` 让 npx 使用 npm 缓存，第二个让启动器使用上次校验的发行包。离线时无法确认最新版，缓存缺失或校验失败会停止。首次安装仍需联网。
 
 ### 安装位置
 
@@ -63,13 +79,13 @@ npx frontend-studio install --agent=both --scope=project --mode=manual --yes
 - `--agent=codex|claude-code|both`、`--scope=user|project`、`--mode=auto|manual`。用 `--dry-run` 代替 `--yes` 可只预览。非交互环境请显式传入选择，避免空输入取消安装。
 - 安装历史和备份保存在 `~/.frontend-studio/`，项目记录按本机绝对路径隔离。个人偏好在 `~/.frontend-studio/preferences.json`，见[字段说明](skills/frontend-studio/references/preferences.md)。跨设备复制个人偏好即可。卸载保留偏好与备份。
 - 如果旧版技能目录里还放了用户指令文件或嵌套技能，安装器会停止替换并保留原文件。修改过的受管副本也会受到保护。
-- [npm 启动器](https://www.npmjs.com/package/frontend-studio)每次运行查询 [GitHub 最新正式版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，核对 SHA-256 后才运行安装器。不会在后台更新。旧版配套安装器可直接升级。用 skills CLI 管理的目录请继续使用原有渠道。
+- [npm 启动器](https://www.npmjs.com/package/frontend-studio)在线时查询 [GitHub 最新正式版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，核对 SHA-256 后才运行安装器。不会在后台更新。旧版配套安装器可直接升级。用 skills CLI 管理的目录请继续使用原有渠道。
 
 <details>
-<summary>需要固定到 1.3.0 时使用 GitHub Release 包</summary>
+<summary>需要固定到 1.4.0 时使用 GitHub Release 包</summary>
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.3.0/frontend-studio-1.3.0.tgz frontend-studio install
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/frontend-studio-1.4.0.tgz frontend-studio install
 ```
 
 此命令直接使用指定发行包，适合复现特定版本。npm 12 的 `--allow-remote=root` 参数只用于本次远程包安装。旧版 npm 不支持时可以省略。安装器会拒绝直接降级。
