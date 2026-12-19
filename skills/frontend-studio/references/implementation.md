@@ -13,7 +13,7 @@ python scripts/export_style.py --preset apple --out "<project>/src/styles/studio
 python scripts/export_style.py --preset linear --tokens-only --out "<project>/src/styles/studio-tokens.css"
 ```
 
-导出内容只包含所选预设，完整模式再按顺序附带 [base.css](../assets/base.css)、[layouts.css](../assets/layouts.css) 和 [components.css](../assets/components.css)。也可按顺序手动复制所需部分。一次只载入一套根变量，主题用 html 的 data-theme 切换。在已有体系里按需适配，不同时维护多套组件。导出文件首行包含版本和预设，个性化覆盖放在项目内单独的样式层。
+导出内容只包含所选预设，完整模式再按顺序附带 [base.css](../assets/base.css)、[layouts.css](../assets/layouts.css)、[components.css](../assets/components.css)、[options.css](../assets/options.css) 与选中预设的 finish.css（若有）。也可按顺序手动复制所需部分。一次只载入一套根变量，主题用 html 的 data-theme 切换。在已有体系里按需适配，不同时维护多套组件。导出文件首行包含版本和预设，个性化覆盖放在项目内单独的样式层。
 
 ```html
 <main class="fs-app">
@@ -26,6 +26,21 @@ python scripts/export_style.py --preset linear --tokens-only --out "<project>/sr
 ```
 
 这是类名用法片段。正式页面须接入业务、状态、键盘和无障碍行为。布局由 .fs-layout 的直接子元素按阅读顺序组成。顶部 .fs-bar 与底部 .fs-foot 跨全宽。视需要增加 data-media 或 data-nav。另有 .fs-gallery、.fs-heading、.fs-caption、.fs-panel、.fs-table、.fs-field、.fs-menu、.fs-dialog、.fs-state[data-state=error]。主按钮用 data-kind=primary，次操作默认或 quiet。真实组件优先使用原生元素或已有的可访问交互控件。容器查询在 850px 内转为单列，折叠与返回位置由产品实现。
+
+## 独立选择风格、密度和效果
+
+从 [预设表](styles.md) 的变量路径取稳定 ID。脚本只导出一种预设。保留 `.fs-app` 作为入口，按需添加 `data-density` 和 `data-effect`。把 `.fs-hero` 放在真正的展示区域，`.fs-display` 只用于少数大标题。生成的 CSS 不含图库数据、React 组件或行为。效果需要的目标类与降级见[局部效果](effects.md)。
+
+```html
+<main class="fs-app" data-density="comfortable" data-effect="mesh">
+  <section class="fs-layout fs-hero" data-layout="saas">
+    <article><h1 class="fs-display">与团队共享最新文件</h1></article>
+    <figure class="fs-panel"><figcaption>最近一次交付记录</figcaption></figure>
+  </section>
+</main>
+```
+
+真实产品用自己的内容、组件、操作和成功条件替换结构示意。图库的并排预览将 A、B 分开作用域。项目同时载入两份带 `:root` 的导出 CSS 会相互覆盖，切换时只保留当前样式表。
 
 ## 持久化
 

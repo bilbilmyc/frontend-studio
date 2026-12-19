@@ -1,11 +1,12 @@
 """Check the Studio preset format, common CSS references, and optional application CSS."""
 from pathlib import Path
-import argparse, re, sys
+import argparse, json, re, sys
 
 ROOT = Path(__file__).resolve().parent.parent / "assets"
-NAMES = ("apple", "linear", "notion", "vercel", "material", "professional")
+CATALOG = json.loads((ROOT/"catalog.json").read_text(encoding="utf-8"))
+NAMES = tuple(row[0] for row in CATALOG["styles"])
 DIMS = "body section title caption control radius panel-radius button-radius padding row gutter icon".split()
-FIXED = set(DIMS) | set("title-weight heading-weight button-weight body-leading tracking rule-width motion".split())
+FIXED = set(DIMS) | set("title-weight heading-weight button-weight body-leading tracking rule-width motion display-font reading-font icon-stroke primary-shadow display-case".split())
 COLORS = set(("bg surface text muted primary on-primary primary-hover primary-active hover selected on-selected "
               "border control-border focus disabled-bg disabled-text success warning danger accent-wash").split())
 PALETTE = COLORS | {"panel-shadow","float-shadow"}
@@ -64,7 +65,7 @@ def main():
             read_preset(args.presets,name)
         except (OSError,ValueError) as exc:
             errors.append(f"{name}: {exc}")
-    common="\n".join((ROOT/f).read_text(encoding="utf-8") for f in ("base.css","layouts.css","components.css"))
+    common="\n".join((ROOT/f).read_text(encoding="utf-8") for f in ("base.css","layouts.css","components.css","options.css"))
     declared=FIXED | PALETTE | set(re.findall(r"--fs-([\w-]+)\s*:",common))
     missing=set(re.findall(r"var\(--fs-([\w-]+)",common)) - declared
     if missing:

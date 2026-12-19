@@ -157,7 +157,13 @@ test('explicit personal preferences are validated and kept outside project insta
   const {run,read,fails,put,abs}=fixture(t);
   run('install','--yes');
   run('config','--set=packageManager=yarn');
-  run('config','--set=preferredStyles=["linear"]');
+  run('config','--set=preferredStyles=["linear","oriental","stripe"]');
+  for(const density of ['spacious','comfortable','standard','compact','dense','adaptive']){
+    run('config','--set=density='+density);
+    assert.equal(JSON.parse(read(preferences)).density,density);
+  }
+  fails('config','--set=density=unknown');
+  fails('config','--set=preferredStyles=["unknown"]');
   run('update');
   assert.equal(JSON.parse(run('inspect',abs('new'),'--new')).manager,'yarn');
   const pref=read(preferences);

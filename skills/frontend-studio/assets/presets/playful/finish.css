@@ -1,0 +1,5 @@
+.fs-app .fs-button[data-kind=primary]:active { box-shadow:0 1px 0 var(--fs-control-border); transform:translateY(2px) }
+.fs-app .fs-hero h1 { font-weight:800; letter-spacing:-.03em }
+.fs-app .fs-hero .art { border-radius:var(--fs-panel-radius); outline:3px solid var(--fs-text); outline-offset:-3px }
+.fs-app .fs-field { border-width:2px }
+.fs-app .fs-panel { border-color:color-mix(in srgb,var(--fs-primary) 26%,var(--fs-surface)) }

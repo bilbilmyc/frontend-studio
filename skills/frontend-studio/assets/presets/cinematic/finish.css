@@ -1,0 +1,5 @@
+.fs-app .fs-hero small { letter-spacing:.23em }
+.fs-app .fs-hero h1 { letter-spacing:.035em; font-family:var(--fs-display-font) }
+.fs-app .fs-display { letter-spacing:.04em }
+.fs-app .fs-hero>.art { border-block:10px solid #0b0b0b; border-radius:0 }
+.fs-app .fs-panel { background:linear-gradient(140deg,var(--fs-surface),var(--fs-bg)) }

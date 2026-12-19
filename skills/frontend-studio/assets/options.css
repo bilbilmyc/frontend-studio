@@ -1,0 +1,60 @@
+/* Set data-density on .fs-app, data-effect on a surface or its container. */
+.fs-app[data-density=spacious] { --fs-control:50px; --fs-row:60px; --fs-gutter:40px; --fs-padding:22px; --fs-gap-4:24px; --fs-gap-6:36px }
+.fs-app[data-density=comfortable] { --fs-control:44px; --fs-row:52px; --fs-gutter:28px; --fs-padding:18px; --fs-gap-4:20px; --fs-gap-6:28px }
+.fs-app[data-density=standard] { --fs-control:38px; --fs-row:44px; --fs-gutter:22px; --fs-padding:14px }
+.fs-app[data-density=compact] { --fs-control:33px; --fs-row:36px; --fs-gutter:16px; --fs-padding:11px; --fs-gap-4:12px; --fs-gap-6:18px }
+.fs-app[data-density=dense] { --fs-control:28px; --fs-row:30px; --fs-gutter:12px; --fs-padding:8px; --fs-gap-4:8px; --fs-gap-6:12px }
+.fs-app .fs-icon, .fs-app svg.lucide { stroke-width:var(--fs-icon-stroke) }
+.fs-app .fs-display { font-family:var(--fs-display-font); font-weight:var(--fs-title-weight); text-transform:var(--fs-display-case); letter-spacing:var(--fs-tracking); line-height:1.16; text-wrap:balance; overflow-wrap:anywhere }
+.fs-app :is(.fs-button,.fs-field) { border-width:var(--fs-rule-width) }
+.fs-app[data-effect],.fs-app [data-effect] {
+  --fx-tint:color-mix(in srgb,var(--fs-primary) 14%,transparent);
+  --fx-secondary:color-mix(in srgb,var(--fs-success) 12%,transparent);
+  --fx-light:color-mix(in srgb,var(--fs-surface) 76%,transparent);
+}
+:is(.fs-app,[data-effect])[data-effect=mesh] {
+  background-image:radial-gradient(ellipse at 15% 16%,var(--fx-tint),transparent 58%),radial-gradient(ellipse at 95% 80%,var(--fx-secondary),transparent 65%);
+}
+:is(.fs-app,[data-effect])[data-effect=aurora] {
+  background-image:radial-gradient(ellipse 85% 40% at 44% 5%,transparent 10%,var(--fx-secondary) 55%,transparent 90%),linear-gradient(132deg,transparent 25%,var(--fx-tint) 48%,transparent 64%);
+}
+:is(.fs-app,[data-effect]):is([data-effect=glass],[data-effect=liquid]) {
+  background-image:linear-gradient(128deg,var(--fx-tint),transparent 52%,var(--fx-secondary));
+}
+[data-effect=glass] :is(.fs-panel,.fs-glass,.fs-dialog,.fs-menu),
+[data-effect=liquid] :is(.fs-panel,.fs-glass,.fs-dialog,.fs-menu) {
+  background:var(--fs-surface); box-shadow:var(--fs-float-shadow); border:1px solid var(--fs-border)
+}
+@supports (backdrop-filter:blur(18px)) {
+  [data-effect=glass] :is(.fs-panel,.fs-glass,.fs-dialog,.fs-menu),
+  [data-effect=liquid] :is(.fs-panel,.fs-glass,.fs-dialog,.fs-menu) {
+    background:var(--fx-light); backdrop-filter:saturate(1.4) blur(18px)
+  }
+}
+[data-effect=liquid] :is(.fs-panel,.fs-glass,.fs-button:not([data-kind=primary])) {
+  box-shadow:inset 1px 1px 1px #ffffffb0,inset -1px -2px 3px var(--fx-tint),0 6px 22px #19295a18;
+  border-radius:max(16px,var(--fs-panel-radius)); background-image:linear-gradient(120deg,#ffffff27,transparent 35%,var(--fx-tint));
+}
+[data-effect=bento] .fs-bento { display:grid; gap:var(--fs-gap-3); grid-template-columns:repeat(3,minmax(0,1fr)) }
+[data-effect=bento] .fs-bento>* { min-width:0; border-radius:var(--fs-panel-radius); padding:var(--fs-padding); background:var(--fs-surface); border:1px solid var(--fs-border) }
+[data-effect=bento] .fs-bento>:first-child { grid-row:span 2; grid-column:span 2; background:var(--fs-selected); color:var(--fs-on-selected) }
+@container fs (max-width:600px) {
+  [data-effect=bento] .fs-bento { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  [data-effect=bento] .fs-bento>:first-child { grid-row:auto }
+}
+[data-effect=depth] .fs-depth { transform:perspective(1100px) rotateY(-9deg) rotateX(4deg) scale(.94); box-shadow:5px 6px var(--fs-border),11px 14px 0 var(--fs-accent-wash),18px 32px 50px #17172824 }
+[data-effect=grain] { position:relative; isolation:isolate }
+[data-effect=grain]::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.09; z-index:-1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 144 144' width='144' height='144' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h144v144H0z'/%3E%3C/svg%3E")
+}
+[data-effect=spotlight] { background-image:radial-gradient(circle 290px at var(--spot-x,50%) var(--spot-y,40%),var(--fx-tint),transparent) }
+@media (prefers-reduced-motion:no-preference) {
+  [data-effect=micro] :is(.fs-button,.fs-interactive):enabled { transition:transform var(--fs-motion) ease,box-shadow var(--fs-motion) ease }
+  [data-effect=micro] :is(.fs-button,.fs-interactive):enabled:is(:hover,:focus-visible) { transform:translateY(-2px); box-shadow:var(--fs-panel-shadow) }
+  [data-effect=micro] :is(.fs-button,.fs-interactive):enabled:active { transform:scale(.97) }
+  [data-effect=parallax] .fs-parallax { translate:0 var(--parallax-y,0px); scale:1.1 }
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active) {
+  [data-effect] :is(.fs-panel,.fs-dialog,.fs-glass,.fs-menu) { background:var(--fs-surface); backdrop-filter:none }
+}

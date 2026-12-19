@@ -1,0 +1,5 @@
+.fs-app .fs-panel { background:color-mix(in srgb,var(--fs-surface) 92%,transparent); backdrop-filter:blur(18px) }
+.fs-app .fs-field { border:1px solid var(--fs-border); border-bottom-color:var(--fs-control-border); background:var(--fs-surface) }
+.fs-app .fs-field:focus-visible { border-bottom:2px solid var(--fs-primary); outline-offset:2px }
+.fs-app .fs-button:not([data-kind]) { box-shadow:inset 0 -1px #0002 }
+.fs-app .fs-hero .fs-button { border-radius:5px }

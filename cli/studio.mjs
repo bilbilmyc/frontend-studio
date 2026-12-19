@@ -167,7 +167,7 @@ function validatePreferences(pref){
   const choices={
     packageManager:managers,
     language:['zh-CN','en','bilingual','adaptive'],
-    density:['adaptive','compact','comfortable'],
+    density:JSON.parse(text(path.join(bundle,'assets/catalog.json'))).densities.map(([key])=>key),
     appearance:['adaptive','light','dark','system','both'],
     icons:['auto','lucide','tabler','material','phosphor'],
     emoji:['off','restricted','expressive'],

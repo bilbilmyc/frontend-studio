@@ -1,0 +1,5 @@
+.fs-app .fs-hero { position:relative; isolation:isolate }
+.fs-app .fs-hero::before { content:""; position:absolute; inset:-8% 0; z-index:-1; pointer-events:none; clip-path:polygon(40% 45%,100% 3%,100% 78%,0 100%,0 88%); background:linear-gradient(120deg,transparent 30%,#76d7fa50 56%,#8978f693 75%,#ff998499 100%) }
+.fs-app .fs-hero .fs-panel,.fs-app .fs-hero>.art { box-shadow:0 26px 54px -15px #22388842,0 4px 18px #35317619 }
+.fs-app .fs-hero h1 { letter-spacing:-.04em; font-weight:750 }
+.fs-app .fs-button[data-kind=primary] { padding-inline:1.4em }

@@ -1,0 +1,5 @@
+.fs-app .fs-display,.fs-app .fs-hero h1 { text-transform:uppercase; font-weight:800; letter-spacing:-.045em; line-height:1.03 }
+.fs-app .fs-hero { border-top:4px solid var(--fs-text); padding-top:var(--fs-gap-4) }
+.fs-app .fs-table th { border-bottom:2px solid var(--fs-text) }
+.fs-app .fs-panel { border:0; border-top:3px solid var(--fs-text); border-bottom:1px solid var(--fs-text) }
+.fs-app .fs-button { font-weight:700 }

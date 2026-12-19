@@ -36,7 +36,7 @@ function Popup({title,close,drawer,children}){
     </div>
   </dialog>
 }
-function Tabs({items,idx,change}){
+function Tabs({prefix,items,idx,change}){
   const buttons=useRef([]);
   function key(e){
     const next={ArrowLeft:(idx+items.length-1)%items.length,ArrowRight:(idx+1)%items.length,Home:0,End:items.length-1}[e.key];
@@ -44,10 +44,10 @@ function Tabs({items,idx,change}){
     e.preventDefault();change(next);buttons.current[next].focus()
   }
   return <div className="fs-tabs" role="tablist" aria-label={items.join(' / ')}>{items.map((s,i)=>
-    <button key={i} ref={b=>buttons.current[i]=b} id={'tab'+i} aria-controls="preview-panel" role="tab" aria-selected={i===idx} tabIndex={i===idx?0:-1} onKeyDown={key} onClick={()=>change(i)}>{s}</button>)}</div>
+    <button key={i} ref={b=>buttons.current[i]=b} id={prefix+'tab'+i} aria-controls={prefix+'preview-panel'} role="tab" aria-selected={i===idx} tabIndex={i===idx?0:-1} onKeyDown={key} onClick={()=>change(i)}>{s}</button>)}</div>
 }
 const files=['Glacier.jpg','Alpine.jpg','Coast.jpg','Stone.jpg','Autumn.jpg','Snow.jpg'];
-function Components({en}){
+function Components({en,prefix=''}){
   const t=words(en),[tab,switchTab]=useState(0),[popup,show]=useState(''),[notice,toast]=useState(''),
     [pwd,password]=useState(''),[visible,reveal]=useState(false),[sync,toggle]=useState(true),
     [q,filter]=useState(''),[ascending,sort]=useState(null),[page,flip]=useState(0),[picked,select]=useState([]),
@@ -73,14 +73,14 @@ function Components({en}){
     </Head>
     <div className="guide-grid">
       <section className="fs-panel fs-stack">
-        <Tabs items={[t('基本设置','General'),t('标签','Labels')]} idx={tab} change={switchTab}/>
-        <div id="preview-panel" role="tabpanel" aria-labelledby={'tab'+tab} className="fs-stack">
+        <Tabs prefix={prefix} items={[t('基本设置','General'),t('标签','Labels')]} idx={tab} change={switchTab}/>
+        <div id={prefix+'preview-panel'} role="tabpanel" aria-labelledby={prefix+'tab'+tab} className="fs-stack">
           {!tab?<><label>{t('输出格式','Format')}<select className="fs-field" value={format} onChange={e=>choose(e.target.value)}><option>WebP</option><option>PNG</option><option>JPEG</option></select></label>
             <label>{t('计划日期','Scheduled date')}<input type="date" className="fs-field" value={date} onChange={e=>schedule(e.target.value)}/></label>
-            <div><label htmlFor="pass">{t('演示密码','Demo password')}</label>
-              <div className="fs-row secret"><input id="pass" className="fs-field" autoComplete="off" type={visible?'text':'password'} value={pwd} aria-invalid={invalid} aria-describedby="pass-hint" onChange={e=>password(e.target.value)} placeholder={t('可选，仅输入虚构内容','Optional, use dummy text')}/>
+            <div><label htmlFor={prefix+'pass'}>{t('演示密码','Demo password')}</label>
+              <div className="fs-row secret"><input id={prefix+'pass'} className="fs-field" autoComplete="off" type={visible?'text':'password'} value={pwd} aria-invalid={invalid} aria-describedby={prefix+'pass-hint'} onChange={e=>password(e.target.value)} placeholder={t('可选，仅输入虚构内容','Optional, use dummy text')}/>
               <Btn aria-label={t('显示密码','Show password')} kind="icon" aria-pressed={visible} onClick={()=>reveal(!visible)}>{visible?<EyeOff/>:<Eye/>}</Btn></div>
-              <span id="pass-hint" className={invalid?'fs-error':'fs-caption'}>{invalid?t('请再输入 '+(8-pwd.length)+' 个字符','Enter '+(8-pwd.length)+' more characters'):t('至少 8 个字符','8 characters minimum')}</span>
+              <span id={prefix+'pass-hint'} className={invalid?'fs-error':'fs-caption'}>{invalid?t('请再输入 '+(8-pwd.length)+' 个字符','Enter '+(8-pwd.length)+' more characters'):t('至少 8 个字符','8 characters minimum')}</span>
             </div>
             <Toggle on={sync} change={toggle}>{t('保留元数据','Keep metadata')}</Toggle></>:
             <><input className="fs-field" type="search" aria-label={t('查找标签','Find labels')} placeholder={t('搜索标签','Search labels')} value={tag} onChange={e=>search(e.target.value)}/>
@@ -92,8 +92,8 @@ function Components({en}){
       <section className="fs-panel fs-stack">
         <div className="fs-row spread"><h2 className="fs-heading">{t('文件列表','Files')}</h2>
           <div className="fs-row"><span className="fs-tip" data-dismissed={hidden} onMouseEnter={()=>hide(false)} onFocus={()=>hide(false)} onKeyDown={e=>e.key==='Escape'&&hide(true)}>
-            <Btn kind="quiet" aria-label={t('帮助','Help')} aria-describedby="tip" onClick={()=>toast(t('跨页保留勾选','Selections span pages'))}><CircleHelp/></Btn>
-            <span id="tip" role="tooltip">{t('跨页保留勾选','Selections span pages')}</span></span>
+            <Btn kind="quiet" aria-label={t('帮助','Help')} aria-describedby={prefix+'tip'} onClick={()=>toast(t('跨页保留勾选','Selections span pages'))}><CircleHelp/></Btn>
+            <span id={prefix+'tip'} role="tooltip">{t('跨页保留勾选','Selections span pages')}</span></span>
             <details ref={actions} className="guide-menu" onKeyDown={e=>{if(e.key==='Escape'){actions.current.open=false;actions.current.querySelector('summary').focus()}}}>
               <summary className="fs-button" aria-label={t('更多操作','More actions')}><MoreHorizontal/></summary>
               <div className="fs-menu">

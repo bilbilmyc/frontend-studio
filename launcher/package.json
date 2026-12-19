@@ -1,6 +1,6 @@
 {
   "name": "frontend-studio",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "description": "Install or update the latest stable Frontend Studio design skill for Codex and Claude Code",
   "type": "module",
   "license": "MIT",

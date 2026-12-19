@@ -1,0 +1,5 @@
+.fs-app .fs-table th { background:var(--fs-hover); border-bottom:1px solid var(--fs-border) }
+.fs-app .fs-table th+th { border-inline-start:1px solid var(--fs-border) }
+.fs-app .fs-hero h1 { padding-inline-start:.35em; border-inline-start:.09em solid var(--fs-primary) }
+.fs-app .fs-heading { border-inline-start:3px solid var(--fs-primary); padding-inline-start:.6em }
+.fs-app .fs-button[data-kind=primary] { border-radius:var(--fs-radius) }

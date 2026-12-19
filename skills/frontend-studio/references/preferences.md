@@ -28,8 +28,8 @@
 | packageManager | pnpm、npm、yarn、bun。仅在全新且需要依赖管理的独立工程中使用。字段缺失或无效时默认 pnpm。见[工程初始化规范](engineering.md) |
 | language | zh-CN、en、bilingual、adaptive。用于缺少语言要求的新界面，不改变对话语言 |
 | appearance | adaptive 延续预设，或 light、dark、system、both。both 表示产品需要切换 |
-| density | adaptive、compact、comfortable。只调整密度，保留项目视觉语义 |
-| preferredStyles | 按优先顺序列出 apple、linear、notion、vercel、material、professional 的子集。空数组按任务推荐 |
+| density | adaptive 按预设，或 spacious、comfortable、standard、compact、dense。见[设备与密度](devices.md)。只调整密度，保留项目视觉语义 |
+| preferredStyles | 按优先顺序列出 apple、linear、notion、vercel、material、professional、stripe、fluent、enterprise、editorial、playful、warm、swiss、brutalist、cinematic、oriental 的子集。空数组按任务推荐 |
 | icons | auto、lucide、tabler、material、phosphor。已有库优先 |
 | emoji | restricted、off、expressive。只影响设计装饰，用户内容照常显示 |
 | decorativeMetrics | 默认 false。true 允许有真实出处的展示数字，仍要能解释用途 |

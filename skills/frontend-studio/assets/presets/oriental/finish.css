@@ -1,0 +1,5 @@
+.fs-app .fs-display,.fs-app .fs-hero h1 { font-family:var(--fs-display-font); letter-spacing:.07em; font-weight:500 }
+.fs-app .fs-hero small { display:inline-block; padding:4px 9px; border:1px solid currentColor; color:var(--fs-primary); letter-spacing:.13em }
+.fs-app .fs-hero p { line-height:1.95 }
+.fs-app .fs-panel { background:transparent; border-inline-width:0; border-block-color:var(--fs-control-border) }
+.fs-app .fs-heading { letter-spacing:.08em }

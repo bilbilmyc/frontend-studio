@@ -1,5 +1,10 @@
-/* frontend-studio v1.4.0 | professional | default=dark */
+/* frontend-studio v2.0.0 | professional | default=dark */
 :root {
+  --fs-display-font: var(--fs-font,system-ui,sans-serif);
+  --fs-reading-font: var(--fs-font,system-ui,sans-serif);
+  --fs-icon-stroke: 1.5;
+  --fs-primary-shadow: none;
+  --fs-display-case: none;
   --fs-body: 13px;
   --fs-section: 14px;
   --fs-title: 16px;

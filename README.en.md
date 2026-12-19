@@ -1,8 +1,8 @@
 # Frontend Studio
 
-[中文](README.md) · [Interactive gallery](https://bilbilmyc.github.io/frontend-studio/?lang=en) · [Download offline gallery](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/studio.html)
+[中文](README.md) · [Interactive gallery](https://bilbilmyc.github.io/frontend-studio/?lang=en) · [Download offline gallery](https://github.com/bilbilmyc/frontend-studio/releases/download/v2.0.0/studio.html)
 
-A Codex and Claude Code skill for turning user workflows into interfaces. Start with the main action, choose one of ten page types independently of six visual presets, and keep project decisions in DESIGN.md. The skill uses the user's language. The reference guides are in Chinese. The gallery supports English and Chinese, light and dark appearances, and smaller viewports.
+A Codex and Claude Code skill for turning user workflows into interfaces. Start with the main action, choose one of twenty product layouts independently of sixteen visual presets, and keep project decisions in DESIGN.md. The skill uses the user's language. The reference guides are in Chinese. The gallery supports English and Chinese, light and dark appearances, and smaller viewports.
 
 ## Install and update
 
@@ -39,10 +39,10 @@ npx frontend-studio install --agent=both --scope=project --mode=manual --yes
 The [npm launcher](https://www.npmjs.com/package/frontend-studio) checks the latest stable GitHub release when online and verifies its SHA-256 digest. Keep using the skills CLI for copies it manages.
 
 <details>
-<summary>Pin the installer to version 1.4.0</summary>
+<summary>Pin the installer to version 2.0.0</summary>
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/frontend-studio-1.4.0.tgz frontend-studio install
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v2.0.0/frontend-studio-2.0.0.tgz frontend-studio install
 ```
 
 Older npm versions that do not recognize `--allow-remote=root` can omit it.
@@ -66,7 +66,11 @@ Replace the final `init` in the install command with `inspect .` for an existing
 
 ## Explore
 
-Try [components](https://bilbilmyc.github.io/frontend-studio/?scene=components&lang=en), [recovery](https://bilbilmyc.github.io/frontend-studio/?scene=states&lang=en), [data](https://bilbilmyc.github.io/frontend-studio/?scene=data&lang=en), [icons and motion](https://bilbilmyc.github.io/frontend-studio/?scene=icons&lang=en) and [a layout comparison](https://bilbilmyc.github.io/frontend-studio/?scene=compare&lang=en). Gallery data and uploads are simulated. The install includes 29 reference images. The single-file gallery is a separate download.
+Open dist/studio.html after a local build. Online links and npx default to published versions. The [ten new styles](skills/frontend-studio/assets/screenshots/new-styles.jpg) include Stripe, Fluent, Enterprise, Editorial, Playful, Warm, Swiss, Neo-brutalism, Cinematic and Modern Chinese. Use Products for the 20 scenarios and Pages for 44 reusable patterns. Try the [AI workspace](https://bilbilmyc.github.io/frontend-studio/?scene=generate&lang=en), [store](https://bilbilmyc.github.io/frontend-studio/?scene=shop&lang=en) or [workflow editor](https://bilbilmyc.github.io/frontend-studio/?scene=flow&lang=en).
+
+Choose Compare and click A or B to edit its style, density, effect and appearance. The panes share a language and default to the same scene. Change Match A in pane B to compare different layouts. Interactions remain independent. The active pane controls the copied instructions. There are five densities plus automatic sizing and ten optional effects. The compact view stacks the panes. The downloadable gallery works offline. Demo transactions, sign-ins, AI replies and image generation run as local simulations. The player synthesizes audio on demand.
+
+Try [components](https://bilbilmyc.github.io/frontend-studio/?scene=components&lang=en), [recovery](https://bilbilmyc.github.io/frontend-studio/?scene=states&lang=en), [data](https://bilbilmyc.github.io/frontend-studio/?scene=data&lang=en), [icons and motion](https://bilbilmyc.github.io/frontend-studio/?scene=icons&lang=en) and [a layout comparison](https://bilbilmyc.github.io/frontend-studio/?scene=compare&lang=en). Gallery data and uploads are simulated. The install includes 60 reference images. The single-file gallery is a separate download.
 
 ## Development
 

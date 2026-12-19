@@ -18,7 +18,10 @@ def main():
     read_preset(ROOT/"presets",args.preset)
     parts=[ROOT/"presets"/args.preset/"tokens.css"]
     if not args.tokens_only:
-        parts.extend([ROOT/"base.css",ROOT/"layouts.css",ROOT/"components.css"])
+        parts.extend([ROOT/"base.css",ROOT/"layouts.css",ROOT/"components.css",ROOT/"options.css"])
+        finish=parts[0].with_name("finish.css")
+        if finish.is_file():
+            parts.append(finish)
     body="\n\n".join(p.read_text(encoding="utf-8").strip() for p in parts)+"\n"
     args.out.parent.mkdir(parents=True,exist_ok=True)
     try:

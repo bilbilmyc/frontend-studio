@@ -30,7 +30,20 @@ backgrounds = [
     ("#EFF4FC", "#10141C"), ("#F7F7FA", "#0E0F12"), ("#FFFFFF", "#191919"),
     ("#FFFFFF", "#000000"), ("#F3F9F5", "#0F1B17"), ("#E9EBEF", "#1E1E1E")
 ]
-scenes = "company landing product tool creative batch library document admin monitor".split()
+scenes = "company landing product tool creative batch library document admin monitor chat generate saas shop portfolio feed board player flow game".split()
+
+for line in [
+    "stripe 15 42 F5F8FF 0C1426", "fluent 14 34 EDF4FB 191F27", "enterprise 14 32 F3F6FB 101A2B",
+    "editorial 16 44 F7F4ED 211E1A", "playful 16 48 FFF9EB 21182E", "warm 16 46 FBF5ED 261F1B",
+    "swiss 15 40 F7F7F5 131313", "brutalist 16 44 FFFCEB 191721", "cinematic 15 44 F5F2ED 0C0D10",
+    "oriental 16 44 F6F4EA 18221E"
+]:
+    name,px,height,light,dark=line.split()
+    presets.append(name)
+    defaults.append("dark" if name=="cinematic" else "light")
+    body.append(int(px))
+    sizes.append(int(height))
+    backgrounds.append(("#"+light,"#"+dark))
 
 def run(script, *argv, success=True):
     proc = subprocess.run([sys.executable, "-B", "-X", "utf8", str(skill / "scripts" / script), *map(str, argv)],
@@ -55,7 +68,7 @@ def package():
             links += 1
     assert links > 30
     pictures = list(assets.rglob("*.jpg"))
-    assert len(pictures) >= 29
+    assert len(pictures) == 60
     for path in pictures:
         with Image.open(path) as image:
             assert image.format == "JPEG" and image.width >= 320 and image.height >= 320
@@ -93,6 +106,10 @@ def export_files():
         text=target.read_text(encoding="utf8")
         assert ".fs-button" in text and "data-layout=tool" in text and ".fs-toggle" in text and "@import" not in text
         assert all("data-layout="+key in text for key in scenes)
+        assert "data-density=dense" in text and "data-effect=spotlight" in text
+        finish=assets/"presets"/name/"finish.css"
+        if finish.exists():
+            assert finish.read_text(encoding="utf8").strip() in text
         assert text.startswith(tokens.read_text(encoding="utf8"))
     locked = target.read_bytes()
     assert "exists" in run("export_style.py","--preset","linear","--out",target,success=False)
@@ -101,7 +118,7 @@ def export_files():
     run("export_style.py","--preset","bad-preset","--out",project/"bad.css",success=False)
     run("export_style.py","--preset","apple","--out",skill/"SKILL.md.css",success=False)
     assert not (skill/"SKILL.md.css").exists()
-    print("Exports: 6 complete + 6 tokens only, invalid/overwrite/inside-skill targets rejected")
+    print("Exports: 16 complete + 16 tokens only, invalid/overwrite/inside-skill targets rejected")
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):
@@ -183,7 +200,7 @@ def browsers(url):
                       if(document.documentElement.scrollWidth>innerWidth+1)throw Error('overflow');
                       return getComputedStyle(el).gridTemplateColumns.split(' ').length
                     }""",scene)
-                    expected=2 if width>850 and scene in ("creative","product","landing","batch","admin") else 1
+                    expected=2 if width>850 and scene in ("creative","product","landing","batch","admin","chat","generate","saas","shop","feed","player","flow","game") else 1
                     assert columns==expected,(name,width,scene,columns,expected)
         pg.evaluate("localStorage.setItem('studio.test','{broken')")
         pg.reload(wait_until="networkidle")
@@ -195,7 +212,7 @@ def browsers(url):
           if(tmp.read().language!=='en')throw Error('missing fallback');
         }""")
         assert not errors,errors
-        print("Real browser",browser.version,"verified 120 layout-width combinations, theme switching, persistence, blocked storage")
+        print("Real browser",browser.version,"verified 640 layout-width combinations, theme switching, persistence, blocked storage")
         browser.close()
 
 def check_ui(url):

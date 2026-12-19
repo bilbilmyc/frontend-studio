@@ -1,5 +1,10 @@
-/* frontend-studio v1.4.0 | apple | default=light */
+/* frontend-studio v2.0.0 | apple | default=light */
 :root {
+  --fs-display-font: var(--fs-font,system-ui,sans-serif);
+  --fs-reading-font: var(--fs-font,system-ui,sans-serif);
+  --fs-icon-stroke: 1.85;
+  --fs-primary-shadow: none;
+  --fs-display-case: none;
   --fs-body: 15px;
   --fs-section: 17px;
   --fs-title: 24px;

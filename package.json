@@ -1,9 +1,9 @@
 {
   "name": "frontend-studio",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "license": "MIT",
   "private": true,
-  "description": "A task-first frontend design skill with six themes, ten product layouts and local checks",
+  "description": "A task-first frontend design skill with sixteen themes, twenty product layouts and local checks",
   "type": "module",
   "bin": { "frontend-studio": "cli/studio.mjs" },
   "files": ["cli", "skills/frontend-studio", "THIRD_PARTY_NOTICES.md","README.en.md"],
@@ -17,7 +17,7 @@
     "test:project": "python tests/greenfield.py",
     "check": "node tools/verify.mjs",
     "bundle": "npm run check && npm run build && node tools/bundle.mjs",
-    "test:ui": "python tests/studio_gallery.py && python tests/studio_skill.py",
+    "test:ui": "python tests/studio_gallery.py && python tests/studio_v2.py && python tests/studio_skill.py",
     "test:npx": "node tests/npx.mjs"
   },
   "devDependencies": {

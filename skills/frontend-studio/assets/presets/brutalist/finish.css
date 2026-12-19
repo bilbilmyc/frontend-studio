@@ -1,0 +1,5 @@
+.fs-app .fs-button:not([data-kind=quiet]):not(:disabled) { border:2px solid var(--fs-text); box-shadow:3px 3px 0 var(--fs-text) }
+.fs-app .fs-button:not([data-kind=quiet]):enabled:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--fs-text) }
+.fs-app .fs-field { border:2px solid var(--fs-text) }
+.fs-app .fs-hero>.art { border:3px solid var(--fs-text); box-shadow:6px 6px 0 var(--fs-text) }
+.fs-app .fs-hero small { background:var(--fs-text); color:var(--fs-surface); padding:.4em .75em }

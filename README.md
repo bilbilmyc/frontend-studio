@@ -1,10 +1,12 @@
 # Frontend Studio
 
-[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/studio.html) · [更新日志](CHANGELOG.md)
+[English](README.en.md) · [在线图库](https://bilbilmyc.github.io/frontend-studio/) · [离线图库](https://github.com/bilbilmyc/frontend-studio/releases/download/v2.0.0/studio.html) · [更新日志](CHANGELOG.md)
 
 给 Codex 和 Claude Code 的前端设计技能。先问清人在页面上要完成什么，再选产品形态和视觉预设。项目用 DESIGN.md 记录已确认的选择，后续会话沿用。修一个按钮时只处理相关范围。
 
 [![六套图片压缩工具参考](skills/frontend-studio/assets/screenshots/overview.jpg)](https://bilbilmyc.github.io/frontend-studio/?scene=tool)
+
+本地开发版可在构建后直接打开 dist/studio.html。在线图库、npx 默认版本和下列发行下载地址以对应版本发布完成为准。
 
 ## 安装和更新
 
@@ -82,10 +84,10 @@ npx frontend-studio install --agent=both --scope=project --mode=manual --yes
 - [npm 启动器](https://www.npmjs.com/package/frontend-studio)在线时查询 [GitHub 最新正式版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，核对 SHA-256 后才运行安装器。不会在后台更新。旧版配套安装器可直接升级。用 skills CLI 管理的目录请继续使用原有渠道。
 
 <details>
-<summary>需要固定到 1.4.0 时使用 GitHub Release 包</summary>
+<summary>需要固定到 2.0.0 时使用 GitHub Release 包</summary>
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/frontend-studio-1.4.0.tgz frontend-studio install
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v2.0.0/frontend-studio-2.0.0.tgz frontend-studio install
 ```
 
 此命令直接使用指定发行包，适合复现特定版本。npm 12 的 `--allow-remote=root` 参数只用于本次远程包安装。旧版 npm 不支持时可以省略。安装器会拒绝直接降级。
@@ -122,8 +124,18 @@ npx --yes skills@1.11.0 update frontend-studio -g -y
 
 - [企业官网](https://bilbilmyc.github.io/frontend-studio/?scene=company) · [产品介绍页](https://bilbilmyc.github.io/frontend-studio/?scene=landing) · [用户端产品](https://bilbilmyc.github.io/frontend-studio/?scene=product) · [单次小工具](https://bilbilmyc.github.io/frontend-studio/?scene=tool) · [创作工作台](https://bilbilmyc.github.io/frontend-studio/?scene=creative)
 - [批处理工作台](https://bilbilmyc.github.io/frontend-studio/?scene=batch) · [资源浏览](https://bilbilmyc.github.io/frontend-studio/?scene=library) · [文档内容](https://bilbilmyc.github.io/frontend-studio/?scene=document) · [管理后台](https://bilbilmyc.github.io/frontend-studio/?scene=admin) · [监控看板](https://bilbilmyc.github.io/frontend-studio/?scene=monitor)
+- [AI 对话](https://bilbilmyc.github.io/frontend-studio/?scene=chat) · [AI 生成](https://bilbilmyc.github.io/frontend-studio/?scene=generate) · [SaaS 官网](https://bilbilmyc.github.io/frontend-studio/?scene=saas) · [电商商城](https://bilbilmyc.github.io/frontend-studio/?scene=shop) · [个人作品集](https://bilbilmyc.github.io/frontend-studio/?scene=portfolio)
+- [社区](https://bilbilmyc.github.io/frontend-studio/?scene=feed) · [项目看板](https://bilbilmyc.github.io/frontend-studio/?scene=board) · [影音](https://bilbilmyc.github.io/frontend-studio/?scene=player) · [流程](https://bilbilmyc.github.io/frontend-studio/?scene=flow) · [游戏](https://bilbilmyc.github.io/frontend-studio/?scene=game)
 
-每种布局都能切换 Apple、Linear、Notion、Vercel、Material、专业桌面六套预设。可对照中英文、明暗外观与不同屏宽，复制选择到下一次对话。名称仅表示视觉方向。图库使用模拟数据，上传示例只读取文件名。下载 studio.html 可离线打开。技能自带 29 张参考图。
+在「产品」选 20 种形态，在「页面」试用[十类共 44 种页面模式](skills/frontend-studio/references/patterns.md)。在「手册」体验组件、不同状态和正反例。手机从左上方的当前示例名切换。技能附带 60 张参考图。[原有六套](skills/frontend-studio/assets/screenshots/overview.jpg)之外，新增 Stripe、Fluent、企业商务、杂志、趣味、温暖自然、瑞士国际主义、新粗野主义、电影沉浸、东方现代。
+
+[![十套新增风格，桌面和手机参考](skills/frontend-studio/assets/screenshots/new-styles.jpg)](https://bilbilmyc.github.io/frontend-studio/?scene=landing&preset=editorial&split=1&presetB=oriental)
+
+**对比方法**。在当前示例打开「并排对比」，点 A 或 B 上方的栏目名，分别改预设、五档密度、十种局部效果和外观。手机纵向排列。默认对照同一场景。B 栏通过「同 A 布局」可改选其他场景。两边共享语言，各自保留示例操作。点「复制设计选择」取当前栏的选择。关闭对比后回到 A。刷新无参数入口会恢复上次的预览配置，带参数的预览链接不改本机记录。
+
+**离线使用**。打开 dist/studio.html 或发行包提供的 studio.html。示例数据留在当前页面，上传演示只读文件名或大小。对话、图像生成、支付、授权、更新等使用本地模拟。播放器点击播放后在浏览器合成音频。页面示例的输入不持久化。示例名称只表示方向。
+
+**项目接入**。查阅[16 套视觉预设](skills/frontend-studio/references/styles.md)、[场景选择](skills/frontend-studio/references/workflows.md)、[设备与密度](skills/frontend-studio/references/devices.md)、[排版与素材](skills/frontend-studio/references/typography-media.md)、[局部效果](skills/frontend-studio/references/effects.md)和[导出方法](skills/frontend-studio/references/implementation.md)。完整导出包含当前预设的视觉细节、布局、组件、密度与可选效果。
 
 | 设计手册 | 可试的内容 |
 |---|---|
@@ -156,7 +168,7 @@ npm run test:project
 npm run test:ui
 ```
 
-`npm run bundle` 校验版本、图标、预设和引用，生成 dist/site、单文件图库、安装包及 SHA256SUMS.txt。npx 测试使用临时主目录、模拟旧版和本地 Git 提交，验证两种安装路径。浏览器检查 720 个画面组合及 120 个导出布局组合。发布后用 `npm run test:npx -- --public` 检查线上来源。
+`npm run bundle` 校验版本、图标、预设和引用，生成 dist/site、单文件图库、安装包及 SHA256SUMS.txt。npx 测试使用临时主目录、模拟旧版和本地 Git 提交，验证两种安装路径。浏览器检查 3,200 个图库画面组合、352 个局部页面组合、276 个触屏并排组合和 640 个导出布局组合。构建后执行 `python tools/references.py` 可重新采集 20 种产品与新增风格的参考图。发布后用 `npm run test:npx -- --public` 检查线上来源。
 
 新项目集成测试在临时目录调用 pnpm 创建真实 React 项目，验证锁文件重装、类型错误拦截、lint、生产构建和浏览器交互。主分支通过 GitHub Actions 测试后部署 Pages。维护者可手动运行工作流并选中 draft 生成待核对的 Release 草稿。
 

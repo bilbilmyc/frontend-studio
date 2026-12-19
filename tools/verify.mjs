@@ -16,7 +16,10 @@ assert.equal(pkg.version,JSON.parse(fs.readFileSync('package-lock.json')).versio
 assert.ok(get('SKILL.md').includes('version: "'+pkg.version+'"'));
 assert.equal(get('LICENSE'),fs.readFileSync('LICENSE','utf8'));
 assert.equal(pkg.license,'MIT');
-for(const name of ['apple','linear','notion','vercel','material','professional']){
+const catalog=JSON.parse(get('assets/catalog.json'));
+for(const [k,n] of Object.entries({styles:16,densities:6,effects:11}))assert.equal(new Set(catalog[k].map(r=>r[0])).size,n);
+assert.deepEqual(fs.readdirSync(root+'/assets/presets').sort(),catalog.styles.map(r=>r[0]).sort());
+for(const [name] of catalog.styles){
   assert.ok(get('assets/presets/'+name+'/tokens.css').startsWith('/* frontend-studio v'+pkg.version+' | '+name));
 }
 const config=get('agents/openai.yaml');
@@ -35,7 +38,14 @@ for(const f of ['README.md','README.en.md',root+'/SKILL.md']){
 }
 assert.equal(fs.readdirSync('skills').length,1);
 const screenshotCount=fs.readdirSync(root,{recursive:true}).filter(n=>n.endsWith('.jpg')).length;
-assert.equal(screenshotCount,29);
+assert.equal(screenshotCount,60);
+const patterns=JSON.parse(get('assets/patterns.json'));
+assert.equal(new Set(patterns.map(r=>r[0])).size,44);
+for(const [id] of patterns)assert.ok(get('references/patterns.md').includes('?scene=page-'+id+')'),id);
+for(const [id] of catalog.styles){
+  for(const size of ['desktop','mobile'])assert.ok(get('references/styles.md').includes('/'+id+'-'+size+'.jpg'),id);
+}
+assert.equal(fs.readdirSync(root+'/assets/examples').filter(f=>f.endsWith('.jpg')).length,20);
 for(const p of fs.readdirSync(root,{recursive:true})){
   assert.ok(!p.endsWith('.html')&&!p.endsWith('.pyc')&&!p.endsWith('preferences.json'),p);
   if(!p.endsWith('.md'))continue;

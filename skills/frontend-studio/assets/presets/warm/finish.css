@@ -1,0 +1,4 @@
+.fs-app .fs-hero>.art { border-radius:45% 45% var(--fs-panel-radius) var(--fs-panel-radius) / 28% 28% var(--fs-panel-radius) var(--fs-panel-radius) }
+.fs-app .fs-table th { font-weight:500; color:var(--fs-muted) }
+.fs-app .fs-hero .fs-button,.fs-app .fs-hero h1 { letter-spacing:-.01em }
+.fs-app .fs-panel { box-shadow:0 8px 30px color-mix(in srgb,var(--fs-primary) 7%,transparent) }

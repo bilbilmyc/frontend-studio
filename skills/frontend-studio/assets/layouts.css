@@ -19,6 +19,18 @@
 .fs-layout[data-layout=product] { grid-template-columns:minmax(0,7fr) minmax(280px,5fr); max-width:1160px }
 .fs-layout[data-layout=company] { max-width:1600px }
 .fs-layout[data-layout=landing] { max-width:1320px; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center }
+.fs-layout[data-layout=chat] { grid-template-columns:clamp(200px,21%,268px) minmax(0,1fr); max-width:1480px }
+.fs-layout[data-layout=generate] { grid-template-columns:clamp(280px,28%,380px) minmax(0,1fr) }
+.fs-layout[data-layout=saas] { max-width:1320px; grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:center }
+.fs-layout[data-layout=shop] { max-width:1380px; grid-template-columns:minmax(0,6fr) minmax(320px,4fr) }
+.fs-layout[data-layout=portfolio] { max-width:1480px }
+.fs-layout[data-layout=feed] { max-width:1040px; grid-template-columns:minmax(0,1fr) 280px }
+.fs-layout[data-layout=board] { max-width:1720px }
+.fs-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:var(--fs-gap-4) }
+.fs-layout[data-layout=player] { grid-template-columns:minmax(0,1fr) clamp(260px,26%,360px); max-width:1600px }
+.fs-layout[data-layout=flow] { grid-template-columns:minmax(0,1fr) 288px }
+.fs-canvas { position:relative; min-height:min(65dvh,680px); overflow:auto; overscroll-behavior:contain }
+.fs-layout[data-layout=game] { max-width:1520px; grid-template-columns:minmax(0,1fr) clamp(260px,30%,390px) }
 @container fs (max-width:850px) {
   .fs-app .fs-layout[data-layout] { grid-template-columns:minmax(0,1fr); gap:var(--fs-gap-4) }
 }

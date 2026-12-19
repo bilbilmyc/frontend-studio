@@ -1,9 +1,16 @@
 import { build } from "esbuild";
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 const root = 'skills/frontend-studio/assets/';
-const names = ['apple','linear','notion','vercel','material','professional'];
+const names = JSON.parse(await readFile(root+'catalog.json','utf8')).styles.map(([key])=>key);
 const palettes = await Promise.all(names.map(name=>readFile(root+'presets/'+name+'/tokens.css','utf8')));
-const css=await Promise.all([root+'base.css',root+'layouts.css',root+'components.css','gallery/app.css','gallery/guide.css'].map(p=>readFile(p,'utf8')));
+const css=await Promise.all([root+'base.css',root+'layouts.css',root+'components.css',root+'options.css','gallery/app.css','gallery/guide.css','gallery/scenes.css','gallery/patterns.css','gallery/studio.css'].map(p=>readFile(p,'utf8')));
+// Keep art direction scoped to its pane in comparisons.
+for (const name of names) {
+  try {
+    const rules=await readFile(root+'presets/'+name+'/finish.css','utf8');
+    css.push(rules.replaceAll('.fs-app','.fs-app[data-look="'+name+'"]'));
+  } catch(error) { if(error.code!=='ENOENT')throw error }
+}
 const files=['studio-sheet.png','dolomites.png','pine-house.png'];
 const images=await Promise.all(files.map(p=>readFile('gallery/images/'+p,'base64')));
 const result=await build({entryPoints:['gallery/app.jsx'],tsconfigRaw:{compilerOptions:{alwaysStrict:true}},bundle:true,write:false,format:'iife',minify:true,charset:'utf8',target:'es2022',jsx:'automatic',legalComments:'inline',define:{'process.env.NODE_ENV':'"production"'}});

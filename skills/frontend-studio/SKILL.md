@@ -1,7 +1,7 @@
 ---
 name: frontend-studio
 metadata:
-  version: "1.4.0"
+  version: "2.0.0"
 description: "前端设计访谈、工程初始化与实现。适用于新建网站、Web 工具、桌面界面、工作台、管理后台，也适用于已有项目的页面开发、重设计和 UI 修复。按真实任务选布局和视觉，识别包管理器，沿用已有技术栈并验证核心路径。纯后端和无关脚本不触发。"
 ---
 
@@ -34,12 +34,17 @@ description: "前端设计访谈、工程初始化与实现。适用于新建网
 
 ## 2. 分开选择布局和视觉
 
-1. 按 [十种产品形态](references/layouts.md) 分配主区域、常用操作、上下文操作、低频入口和空间不足时的顺序。内部、高频、批量或名称里有“管理”都不足以单独判定后台。每个页面可以有自己的形态。
-2. 按 [视觉与组件规范](references/styles.md) 选一套主预设。先尊重现有品牌、用户认可的参考和项目实现。说明推荐的具体理由。只在有真实取舍时加一个备选。需要直观看区别时可提供 [在线交互图库](https://bilbilmyc.github.io/frontend-studio/)、[离线图库下载](https://github.com/bilbilmyc/frontend-studio/releases/download/v1.4.0/studio.html) 和 [六版原型总览](assets/screenshots/overview.jpg)。用图像查看工具看选中的单张截图。不要为每个需求重建六个版本。
+1. 按 [二十种产品形态](references/layouts.md) 分配主区域、常用操作、上下文操作、低频入口和空间不足时的顺序。内部、高频、批量或名称里有“管理”都不足以单独判定后台。每个页面可以有自己的形态。
+2. 按 [视觉与组件规范](references/styles.md) 选一套主预设。先尊重现有品牌、用户认可的参考和项目实现。说明推荐的具体理由。只在有真实取舍时加一个备选。需要直观看区别时可提供 [在线交互图库](https://bilbilmyc.github.io/frontend-studio/)、[离线图库下载](https://github.com/bilbilmyc/frontend-studio/releases/download/v2.0.0/studio.html)、[六版工具原型](assets/screenshots/overview.jpg) 和 [十套新增风格](assets/screenshots/new-styles.jpg)。用图像查看工具看选中的单张截图。要比较时在图库里并排对照同一任务，保持未讨论的维度不变。
 3. 确认或继承用户期望的配色、密度、语言、外观与设备范围。按 [主题与语言](references/preferences.md) 落地。只启用产品需要的能力。不要把图库的切换面板、演示数据、品牌或装饰复制到产品。
 4. 方向收敛时用简短摘要或线框表达“谁完成什么、首屏主体、各区功能、视觉和设备、哪些收起、怎么验收”。决策完整且获准开发后继续，无需第二次确认。只要方案则停在摘要。
 
 ## 3. 只读取本页要用的设计规则
+
+- 页面涉及登录、设置、付款、搜索、传输、通知、引导、异常或升级时，查[44 种局部页面模式](references/patterns.md)。一个产品可复用多种，保留全局视觉。
+- 涉及 AI 对话、生成、编排、协作、交易、播放或游戏时，查[场景决策与验收](references/workflows.md)。按最终对象拆分多阶段产品。
+- 有展示文字、照片、插画或产品截图，查[排版与素材](references/typography-media.md)。用户要求材质、特殊布局或动效时，查[局部效果与降级](references/effects.md)。默认不叠加效果。
+- 涉及手机、平板、桌面窗口或密度选择，查[设备与密度](references/devices.md)。保留可触控的命中范围。
 
 - 表单、导航、列表、选择、弹窗或反馈，查[组件选择与键盘交互](references/components.md)。先复用原有组件。
 - 有上传、异步、批量或不可逆操作，查[状态与恢复](references/states.md)。把失败后保留什么、可重试什么写入场景。

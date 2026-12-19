@@ -1,0 +1,5 @@
+.fs-app .fs-display,.fs-app .fs-hero h1 { font-weight:500; letter-spacing:-.015em }
+.fs-app .fs-hero .fs-button[data-kind=primary] { background:transparent; color:var(--fs-primary); border:0; border-bottom:1px solid; padding-inline:0; border-radius:0 }
+.fs-app .fs-hero .fs-button[data-kind=primary]:hover { text-decoration:underline; text-underline-offset:4px }
+.fs-app .fs-hero small,.fs-app .fs-caption { letter-spacing:.07em }
+.fs-app .fs-table th { font-family:var(--fs-display-font) }

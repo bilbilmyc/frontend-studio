@@ -1,0 +1,41 @@
+{
+  "styles": [
+    ["apple", "Apple", "Apple", "006ADD", "雾蓝 · 柔光", "Soft light"],
+    ["linear", "Linear", "Linear", "7771DE", "冷灰 · 紧凑", "Cool compact"],
+    ["notion", "Notion", "Notion", "776859", "纸面 · 文档", "Paper & ink"],
+    ["vercel", "Vercel", "Vercel", "151515", "黑白 · 精确", "Monochrome"],
+    ["material", "Material", "Material", "156B55", "青绿 · 触控", "Tonal touch"],
+    ["professional", "专业桌面", "Desktop", "4C677F", "石墨 · 工具带", "Dense tools"],
+    ["stripe", "Stripe", "Stripe", "6554E0", "靛紫 · 渐变", "Indigo light"],
+    ["fluent", "Fluent", "Fluent", "087ABC", "通透 · 层次", "Soft layers"],
+    ["enterprise", "企业商务", "Enterprise", "145EE3", "蓝白 · 规整", "Business blue"],
+    ["editorial", "杂志", "Editorial", "904831", "衬线 · 图文", "Serif & space"],
+    ["playful", "趣味", "Playful", "7225BB", "明快 · 弹性", "Bold & rounded"],
+    ["warm", "温暖自然", "Warm", "B44936", "陶土 · 柔和", "Earth tones"],
+    ["swiss", "瑞士国际主义", "Swiss", "D62A1C", "网格 · 大字", "Grid & type"],
+    ["brutalist", "新粗野主义", "Neo-brutalism", "D4EC34", "硬影 · 描边", "Hard shadows"],
+    ["cinematic", "电影沉浸", "Cinematic", "BC924B", "宽幅 · 光影", "Widescreen"],
+    ["oriental", "东方现代", "Modern Chinese", "7F2C23", "宋体 · 留白", "Ink & space"]
+  ],
+  "densities": [
+    ["adaptive", "跟随风格", "Auto"],
+    ["spacious", "宽松", "Spacious"],
+    ["comfortable", "舒适", "Comfortable"],
+    ["standard", "标准", "Standard"],
+    ["compact", "紧凑", "Compact"],
+    ["dense", "高密度", "Dense"]
+  ],
+  "effects": [
+    ["none", "无附加效果", "None"],
+    ["glass", "玻璃拟态", "Glass"],
+    ["liquid", "液态玻璃", "Liquid glass"],
+    ["bento", "便当盒布局", "Bento grid"],
+    ["mesh", "网格渐变", "Mesh gradient"],
+    ["aurora", "极光", "Aurora"],
+    ["depth", "立体插画", "3D illustration"],
+    ["grain", "噪点质感", "Grain"],
+    ["spotlight", "聚光", "Spotlight"],
+    ["parallax", "视差滚动", "Parallax"],
+    ["micro", "微交互", "Micro-interactions"]
+  ]
+}

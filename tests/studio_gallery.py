@@ -15,9 +15,9 @@ assets=(args.skill/"assets").resolve()
 url=(root/"dist"/"studio.html").as_uri()
 out=root/".checks"
 out.mkdir(exist_ok=True)
-scenes="company landing product tool creative batch library document admin monitor".split()
+scenes="company landing product tool creative batch library document admin monitor chat generate saas shop portfolio feed board player flow game".split()
 guides="components states data icons compare".split()
-presets="apple linear notion vercel material professional".split()
+presets=[r[0] for r in json.loads((assets/"catalog.json").read_text(encoding="utf8"))["styles"]]
 errors=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,channel=args.channel)
@@ -44,6 +44,8 @@ with sync_playwright() as p:
     def click(selector,idx=0):
         page.locator(selector).nth(idx).click()
     def scene(name):
+        if not page.locator(f'[data-id="{name}"]').count():
+            click(".categories button",2 if name in guides else 0)
         click(f'[data-id="{name}"]')
         expect(page.locator('html')).to_have_attribute("data-scene",name)
     def next_dialog():
@@ -70,6 +72,7 @@ with sync_playwright() as p:
     click(".stepper button",1)
     click(".book-body .seg button",2)
     click(".language")
+    click(".palette")
     click(".style-tabs button",1)
     page.locator(".mode select").select_option('dark')
     expect(page.locator(".stepper b")).to_have_text('3')
@@ -192,11 +195,13 @@ with sync_playwright() as p:
         page.evaluate("""() => {window.cycle = async (name, theme, lang, preset) => {
            const wait=()=>new Promise(resolve=>requestAnimationFrame(resolve));
            const select=(s,val)=>{const el=document.querySelector(s);el.value=val;el.dispatchEvent(new Event('change',{bubbles:true}))};
-           if(document.documentElement.dataset.scene!==name)document.querySelector('[data-id="'+name+'"]').click();
+           if(document.documentElement.dataset.scene!==name)select('.scene-select select',name);
            if (document.documentElement.lang!==lang)document.querySelector('.language').click();
            if (document.documentElement.dataset.theme!==theme)select('.mode select',theme);
            if (document.documentElement.dataset.preset!==preset || document.querySelector('.follow').getAttribute('aria-pressed')==='true') {
-             document.querySelectorAll('.style-tabs button')[['apple','linear','notion','vercel','material','professional'].indexOf(preset)].click();
+             document.querySelector('.palette').click();
+             await wait();
+             document.querySelector('[data-pick="'+preset+'"]').click();
            }
            await wait(); await wait();
            const el=document.documentElement;
@@ -206,7 +211,7 @@ with sync_playwright() as p:
            if(el.scrollWidth>innerWidth+1)problems.push('document overflow');
            for(const item of document.querySelectorAll('.demo main, .demo section, .demo aside, .demo article, .fs-table, .demo footer, .demo header, button, input, .seg,.top,.scene-select, .metrics, .total,.lamp-hero')){
              const box=item.getBoundingClientRect();
-             if(!box.width||!box.height)continue;
+             if(!box.width||!box.height||item.closest('.flow-scroll,.scene-buttons'))continue;
              if(box.left < -1 || box.right > innerWidth+1)problems.push(item.className+' outside viewport '+Math.round(box.right));
              else if(item.tagName!=='INPUT' && item.scrollWidth>item.clientWidth+3)
                problems.push(item.tagName+' '+item.className+' internal overflow '+(item.scrollWidth-item.clientWidth))
