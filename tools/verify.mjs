@@ -3,6 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {defaultManager,inspectProject} from '../skills/frontend-studio/scripts/inspect_project.mjs';
 const pkg=JSON.parse(fs.readFileSync('package.json'));
+const launcher=JSON.parse(fs.readFileSync('launcher/package.json'));
+assert.ok(pkg.private);
+assert.equal(launcher.name,pkg.name);
+assert.equal(launcher.bin['frontend-studio'],'launch.mjs');
+assert.equal(fs.readFileSync('launcher/LICENSE','utf8'),fs.readFileSync('LICENSE','utf8'));
 const root='skills/frontend-studio';
 const get=p=>fs.readFileSync(path.join(root,p),'utf8');
 assert.equal(pkg.version,get('VERSION').trim());
@@ -22,7 +27,10 @@ assert.equal(JSON.parse(fs.readFileSync('package-lock.json')).packages[''].versi
 for(const f of ['README.md','README.en.md',root+'/SKILL.md']){
   const source=fs.readFileSync(f,'utf8');
   assert.ok(source.includes('releases/download/v'+pkg.version+'/studio.html'),f);
-  if(f.startsWith('README'))assert.ok(source.includes('v'+pkg.version+'/frontend-studio-'+pkg.version+'.tgz'),f);
+  if(f.startsWith('README')){
+    assert.ok(source.includes('v'+pkg.version+'/frontend-studio-'+pkg.version+'.tgz'),f);
+    for(const cmd of ['init','update'])assert.ok(source.includes('npx frontend-studio '+cmd),f);
+  }
 }
 assert.equal(fs.readdirSync('skills').length,1);
 const screenshotCount=fs.readdirSync(root,{recursive:true}).filter(n=>n.endsWith('.jpg')).length;

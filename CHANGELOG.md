@@ -1,5 +1,10 @@
 # 更新记录
 
+## npm 启动器 1.2.0
+
+- 新增 `npx frontend-studio init` 和 `npx frontend-studio update`。每次调用查询 GitHub 最新正式版并核对发行包摘要。保留原有安装目录、偏好文件和回滚记录。
+- npm 启动器与 GitHub 技能包各自维护版本。需要固定技能版本时仍可使用指定 Release 安装包。
+
 ## 1.2.0
 
 - 常规新 Web 项目默认用 pnpm、React、严格 TypeScript、Vite 和 CSS 变量。旧工程、工作区和单文件工具各自保留原有方式。

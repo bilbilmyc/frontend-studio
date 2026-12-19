@@ -12,7 +12,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node gallery/build.mjs",
-    "test": "node --test tests/cli.test.mjs tests/project.test.mjs",
+    "test": "node --test tests/cli.test.mjs tests/project.test.mjs tests/launcher.test.mjs",
+    "test:shortcuts": "node tests/shortcuts.mjs",
     "test:project": "python tests/greenfield.py",
     "check": "node tools/verify.mjs",
     "bundle": "npm run check && npm run build && node tools/bundle.mjs",

@@ -6,23 +6,29 @@
 
 [![六套图片压缩工具参考](skills/frontend-studio/assets/screenshots/overview.jpg)](https://bilbilmyc.github.io/frontend-studio/?scene=tool)
 
-## 在新电脑上安装
+## 安装和更新
 
-需要 Node.js 20 或以上版本和 npx。下面用 GitHub Release 固定到 1.2.0，无需登录 GitHub。建议在普通用户权限下运行。安装前想查看变更，可在命令最后加 `--dry-run`。
+需要 Node.js 20+ 和 npm，能访问 npm 与 GitHub。新电脑运行一次即可。
 
 ```sh
-npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/frontend-studio-1.2.0.tgz frontend-studio init
+npx frontend-studio init
 ```
 
-[npm 12 的默认规则](https://blog.github.com/changelog/2026-06-24-upcoming-breaking-changes-for-npm-v12/)要求显式允许远程安装包。`--allow-remote=root` 仅用于本次命令直接指定的包，不改全局配置。旧版 npm 不识别这个参数时可去掉它。
+已经用配套安装器或旧版 GitHub Release 命令装过的设备，直接更新。
 
-默认同时安装到 Codex 和 Claude Code。只装一个就追加 `--agent=codex` 或 `--agent=claude-code`，后续更新和诊断保持同一选择。安装完成后开一个新会话，输入「我想做个处理图片的网站」，观察它是否先问输入、操作和期望的结果。也可以直接写 `$frontend-studio`。不要用不带来源的 `npx frontend-studio`，本项目通过 GitHub 分发。
+```sh
+npx frontend-studio update
+```
+
+[npm 启动器](https://www.npmjs.com/package/frontend-studio)每次运行都会查询 [GitHub 最新正式版](https://github.com/bilbilmyc/frontend-studio/releases/latest)，验证下载包的 SHA-256，再执行对应的安装器。即使 npx 使用缓存的启动器，也会重新查询技能版本。没有定时任务。首次出现 npx 安装提示时，请核对包名。使用 skills CLI 管理文件的设备请继续使用下方的 skills 更新命令。
+
+默认同时安装到 Codex 和 Claude Code。只装一个就追加 `--agent=codex` 或 `--agent=claude-code`，后续更新和诊断保持同一选择。安装完成后开一个新会话，输入「我想做个处理图片的网站」，观察它是否先问输入、操作和期望的结果。也可以直接写 `$frontend-studio`。
 
 | 操作 | 把命令末尾的 init 换为 |
 |---|---|
 | 检查文件一致性、默认规则、个人偏好和可选的 Python 浏览器环境 | `doctor` |
 | 只读判断当前目录的包管理器 | `inspect .`。已确认的独立新目录用 `inspect ./my-app --new` |
-| 已安装机器升级到该包版本 | `update`，将 URL 中两处版本都改成目标发行版。重复执行相同版本会跳过 |
+| 预览变更 | `init --dry-run` 或 `update --dry-run` |
 | 退回上一次安装器操作之前 | `restore` |
 | 撤销安装器管理过的全部变更 | `uninstall`。曾手动安装旧版的机器会恢复旧版 |
 | 对已有技能仅补 Codex 默认配置 | `init --configure-only --agent=codex` |
@@ -31,6 +37,17 @@ npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-st
 - 选中 Codex 时，安装器保留原有说明，在用户 AGENTS.md 中合并[默认规则](skills/frontend-studio/assets/templates/codex-defaults.md)。存在非空 AGENTS.override.md 时改用该文件。仅当共享目录已安装 frontend-design 或 frontend-ui-engineering 时，才把它们的 Codex 隐式调用设置为关闭。Claude Code 依靠技能描述匹配，安装器不改 CLAUDE.md。
 - 初次安装会备份同名且可识别的旧版。备份和事务记录在 `~/.frontend-studio/`，只保存在本机。遇到链接、无法识别的目录、受管文件后续变更或备份损坏时会拒绝可能覆盖数据的操作。先查看错误和备份。restore 与 uninstall 按整次操作执行，支持 `--dry-run`，保留偏好与备份。
 - 个人设置在 `~/.frontend-studio/preferences.json`。可在几台设备之间自行复制这一文件。见[字段说明](skills/frontend-studio/references/preferences.md)。更新不覆盖偏好，不联网同步个人配置。项目已确认的规则优先。
+
+<details>
+<summary>需要固定到 1.2.0 时使用 GitHub Release 包</summary>
+
+```sh
+npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/frontend-studio-1.2.0.tgz frontend-studio init
+```
+
+此命令直接使用指定发行包，适合复现特定版本。npm 12 的 `--allow-remote=root` 参数只用于本次远程包安装。旧版 npm 不支持时可以省略。安装器会拒绝直接降级。
+
+</details>
 
 ## 只安装技能文件
 
@@ -43,7 +60,7 @@ npx --yes skills@1.11.0 update frontend-studio -g -y
 
 该命令跟随仓库默认分支。它不写 Codex 的全局规则，也不调整其他技能。可以额外用上面的 `init --configure-only --agent=codex` 补上规则，之后继续用 skills 升级技能文件。需要固定版本时优先使用对应版本的 Release 包。
 
-## 1.2 的工程默认值
+## 工程默认值
 
 常规全新 Web 应用采用 **pnpm、React、TypeScript 严格模式、Vite 和原生 CSS 变量**。独立 HTML 小工具不需要安装依赖，内容站按部署和收录要求选择静态输出或服务端渲染。已有应用沿用原有框架和包管理器，给已有工程加页面也遵循这一规则。
 
@@ -99,5 +116,7 @@ npm run test:ui
 `npm run bundle` 校验版本、图标、预设和引用，生成 dist/site、单文件图库、安装包及 SHA256SUMS.txt。npx 测试使用临时主目录、模拟旧版和本地 Git 提交，验证两种安装路径。浏览器检查 720 个画面组合及 120 个导出布局组合。发布后用 `npm run test:npx -- --public` 检查线上来源。
 
 新项目集成测试在临时目录调用 pnpm 创建真实 React 项目，验证锁文件重装、类型错误拦截、lint、生产构建和浏览器交互。主分支通过 GitHub Actions 测试后部署 Pages。维护者可手动运行工作流并选中 draft 生成待核对的 Release 草稿。
+
+`launcher/` 是独立发布的轻量入口。技能新版本只需发布带对应 tgz 资产的 GitHub 正式版，无需为每次技能更新重新发布 npm 包。入口代码变化时单独递增其 npm 版本。`npm run test:shortcuts -- --public` 在隔离目录从公开 npm 和 GitHub 验证安装、更新和诊断。请在最新 Release 与当前技能版本一致时运行。
 
 项目采用 [MIT](LICENSE) 许可。[第三方声明](THIRD_PARTY_NOTICES.md)列出图库依赖。商标归各自权利人所有，本项目与示例品牌无隶属关系。

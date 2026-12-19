@@ -4,19 +4,36 @@
 
 A Codex and Claude Code skill for turning user workflows into interfaces. Start with the main action, choose one of ten page types independently of six visual presets, and keep project decisions in DESIGN.md. The skill uses the user's language. The reference guides are in Chinese. The gallery supports English and Chinese, light and dark appearances, and smaller viewports.
 
-## Install 1.2.0
+## Install and update
 
-Use Node 20+ with npx. This command installs the release archive from GitHub. Append `--dry-run` to preview changes.
+Use Node.js 20+ with npm and access to GitHub. On a new machine run
+
+```sh
+npx frontend-studio init
+```
+
+To update a managed installation, including one from a previous GitHub installer, run
+
+```sh
+npx frontend-studio update
+```
+
+The [npm launcher](https://www.npmjs.com/package/frontend-studio) checks the latest stable GitHub release on each invocation and verifies the package digest before running the installer. A cached launcher also checks for a new release. No background service is installed. Use `--dry-run` to preview changes. Keep using the skills CLI for copies managed by that tool.
+
+By default it installs both copies, under `~/.agents/skills` for Codex and `~/.claude/skills` for Claude Code. Use `--agent=codex` or `--agent=claude-code` for one client. The Codex setup merges a default routing block into the active user AGENTS.md or nonempty AGENTS.override.md and disables implicit use of frontend-design and frontend-ui-engineering when present under shared skills. It preserves unrelated instructions. Claude Code uses skill discovery. Start a new chat and ask for a website without naming a skill.
+
+Replace the final `init` with `doctor` to inspect the installation. For upgrades keep the same agent choice. `restore` rolls back the last managed transaction. `uninstall` reverses all managed transactions, including restoring any prior version. Backups and preferences stay under `~/.frontend-studio`. Check any conflicts before proceeding. Copy just `preferences.json` across devices. There is no automatic preference sync.
+
+<details>
+<summary>Pin the installer to version 1.2.0</summary>
 
 ```sh
 npx --yes --allow-remote=root --package=https://github.com/bilbilmyc/frontend-studio/releases/download/v1.2.0/frontend-studio-1.2.0.tgz frontend-studio init
 ```
 
-[npm 12](https://blog.github.com/changelog/2026-06-24-upcoming-breaking-changes-for-npm-v12/) requires an explicit opt-in for the top-level tarball. `--allow-remote=root` applies only to this command. On older versions that do not recognize the option, omit it.
+Older npm versions that do not recognize `--allow-remote=root` can omit it.
 
-By default it installs both copies, under `~/.agents/skills` for Codex and `~/.claude/skills` for Claude Code. Use `--agent=codex` or `--agent=claude-code` for one client. The Codex setup merges a default routing block into the active user AGENTS.md or nonempty AGENTS.override.md and disables implicit use of frontend-design and frontend-ui-engineering when present under shared skills. It preserves unrelated instructions. Claude Code uses skill discovery. Start a new chat and ask for a website without naming a skill.
-
-Replace the final `init` with `doctor` to inspect the installation. For upgrades use the next release URL and `update` with the same agent choice. `restore` rolls back the last managed transaction. `uninstall` reverses all managed transactions, including restoring any prior version. Backups and preferences stay under `~/.frontend-studio`. Check any conflicts before proceeding. Copy just `preferences.json` across devices. There is no automatic preference sync.
+</details>
 
 ## Skill files only
 
