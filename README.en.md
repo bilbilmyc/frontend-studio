@@ -72,6 +72,14 @@ Choose Compare and click A or B to edit its style, density, effect and appearanc
 
 Try [components](https://bilbilmyc.github.io/frontend-studio/?scene=components&lang=en), [recovery](https://bilbilmyc.github.io/frontend-studio/?scene=states&lang=en), [data](https://bilbilmyc.github.io/frontend-studio/?scene=data&lang=en), [icons and motion](https://bilbilmyc.github.io/frontend-studio/?scene=icons&lang=en) and [a layout comparison](https://bilbilmyc.github.io/frontend-studio/?scene=compare&lang=en). Gallery data and uploads are simulated. The install includes 60 reference images. The single-file gallery is a separate download.
 
+## Automatic releases
+
+Run `npm run bump -- patch` on the release branch, review the changes and merge them into `main`. Use `minor`, `major` or a higher stable x.y.z as needed. `npm run bump -- sync` propagates a manual root package version change. Commit the generated files together. An optional matching entry in CHANGELOG.md supplies release notes.
+
+After tests, a new stable version triggers a verified GitHub draft, trusted npm publish for the launcher, promotion to GitHub Latest, Pages deployment and public download and npx checks. Ordinary pushes and pull requests cannot republish the current version. The npm publisher is restricted to `verify.yml` and the main-only `npm-production` environment. No long-lived npm token is needed. The systems update in sequence.
+
+To recover from a transient failure, rerun failed jobs on the original commit. The workflow checks published content before resuming. Manual `rehearse` simulates a patch version and verifies OIDC with npm dry-run. Manual `resume` retries the committed version on main.
+
 ## Development
 
 This repository keeps npm. The new-project integration test requires pnpm on PATH (12.6.0 in CI). Run `npm run test:project` after installing the dependencies below. It uses a temporary directory and covers a clean install, a deliberate strict TypeScript error, linting, production build and keyboard interaction.

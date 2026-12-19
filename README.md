@@ -170,8 +170,25 @@ npm run test:ui
 
 `npm run bundle` 校验版本、图标、预设和引用，生成 dist/site、单文件图库、安装包及 SHA256SUMS.txt。npx 测试使用临时主目录、模拟旧版和本地 Git 提交，验证两种安装路径。浏览器检查 3,200 个图库画面组合、352 个局部页面组合、276 个触屏并排组合和 640 个导出布局组合。构建后执行 `python tools/references.py` 可重新采集 20 种产品与新增风格的参考图。发布后用 `npm run test:npx -- --public` 检查线上来源。
 
-新项目集成测试在临时目录调用 pnpm 创建真实 React 项目，验证锁文件重装、类型错误拦截、lint、生产构建和浏览器交互。主分支通过 GitHub Actions 测试后部署 Pages。维护者可手动运行工作流并选中 draft 生成待核对的 Release 草稿。
+新项目集成测试在临时目录调用 pnpm 创建真实 React 项目，验证锁文件重装、类型错误拦截、lint、生产构建和浏览器交互。
 
-`launcher/` 是独立发布的轻量入口。技能新版本只需发布带对应 tgz 资产的 GitHub 正式版，无需为每次技能更新重新发布 npm 包。入口代码变化时单独递增其 npm 版本。`npm run test:shortcuts -- --public` 在隔离目录从公开 npm 和 GitHub 验证安装、更新和诊断。请在最新 Release 与当前技能版本一致时运行。
+## 维护者发版
+
+在要发布的分支运行一次版本命令，检查变更，然后随代码一起提交并合入 `main`。
+
+```sh
+npm run bump -- patch
+```
+
+- `patch` 升补丁号，`minor` 升次版本，`major` 升主版本，也接受明确的更高版本号。只接受稳定版。若已手动修改根 package.json，运行 `npm run bump -- sync` 同步派生文件。命令不创建标签或推送代码。
+- 根 package.json 是版本来源。命令同步锁文件、npm 启动器、技能声明、VERSION、所有预设和下载地址。可以在 CHANGELOG.md 补充同版本标题和变更内容，缺省使用 GitHub 对比链接。
+- [发布工作流](https://github.com/bilbilmyc/frontend-studio/actions/workflows/verify.yml)对 PR 和主分支运行测试。版本未变时保留现有正式版与站点。新版本在测试通过后自动上传 GitHub 草稿，使用 npm 可信发布上传同版本的 `launcher/`，核对 npm latest 和完整性后公开 GitHub Release，再部署 Pages。最后从公开地址核验安装包、离线图库、在线页面，运行 npx 安装、更新和诊断。
+- GitHub 上的技能安装包与 npm 启动器同名但内容不同。安装包位于 dist 根目录，启动器位于 dist/npm。工作流验证两份包的用途。npm 仅信任仓库里的 `verify.yml` 与限 `main` 分支的 `npm-production` 环境，不需要长期 npm 令牌。
+
+### 失败恢复与演练
+
+先看失败步骤，恢复网络或权限后，在原工作流点 Re-run failed jobs。也可在同一提交仍为主分支最新提交时运行 `resume`。已上传且校验匹配的附件可复用，已在 npm 发布的版本不重复上传。已有版本、标签或文件内容冲突时会停止，避免覆盖已有发布。若 npm 已写入但还未可见，先等仓库处理完成。三个平台依次生效，发布过程中有短暂的版本差。
+
+从 Actions 选择 Run workflow 和 `rehearse` 可在临时检出目录模拟下一个补丁版，运行测试并用 npm 的 dry-run 检查 OIDC 身份。演练不写仓库、不发布包、不改线上图库。
 
 项目采用 [MIT](LICENSE) 许可。[第三方声明](THIRD_PARTY_NOTICES.md)列出图库依赖。商标归各自权利人所有，本项目与示例品牌无隶属关系。

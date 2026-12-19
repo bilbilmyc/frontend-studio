@@ -1,4 +1,4 @@
-name: Test and publish gallery
+name: Test and publish Frontend Studio
 
 on:
   push:
@@ -6,31 +6,46 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      draft:
-        description: Build a draft release for the version in package.json on main
-        type: boolean
-        default: false
+      mode:
+        type: choice
+        description: Rehearse the next patch without publishing, or resume the committed version
+        required: true
+        default: rehearse
+        options: [rehearse, resume]
 
 permissions:
   contents: read
+
+# Never interrupt a release between npm, GitHub and Pages.
+concurrency:
+  group: studio-${{ github.event_name == 'pull_request' && github.ref || inputs.mode == 'rehearse' && 'rehearsal' || 'main' }}
+  queue: max
+
+env:
+  REHEARSE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearse' }}
 
 jobs:
   tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - &checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - &node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-          cache: npm
-      - uses: actions/setup-python@v6
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: tests/requirements.txt
+      - name: Simulate a version bump in this disposable checkout only
+        if: env.REHEARSE == 'true'
+        run: node tools/version.mjs patch
       - run: npm ci
       - run: npm test
       - run: npm run test:npx
@@ -47,58 +62,118 @@ jobs:
       - name: Test the new-project defaults in a temporary folder
         run: npm run test:project
       - run: npm run test:ui
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: gallery-debug
           path: |
             .checks/*.jpg
             .checks/gallery-issues.json
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-files
+          if-no-files-found: error
+          overwrite: true
           path: |
             dist/*.tgz
+            dist/npm/*.tgz
             dist/studio.html
             dist/SHA256SUMS.txt
-      - uses: actions/upload-pages-artifact@v4
-        if: github.ref == 'refs/heads/main'
+            dist/release-manifest.json
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.REHEARSE != 'true'
         with:
           path: dist/site
-  pages:
+
+  prepare:
     needs: tests
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'bilbilmyc/frontend-studio' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - *checkout
+      - *node
+      - &files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: release-files
+          path: dist
+      - id: plan
+        name: Check release state and stage verified GitHub assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/deploy.mjs prepare
+
+  npm:
+    needs: prepare
+    if: contains(fromJSON('["release","resume","probe"]'), needs.prepare.outputs.mode)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - *checkout
+      - *node
+      - *files
+      - name: Install the trusted publishing CLI
+        run: npm install --prefix "$RUNNER_TEMP/publisher" --ignore-scripts --no-audit --no-fund --no-package-lock npm@12.1.0
+      - name: Publish only the launcher via OIDC, or verify OIDC during rehearsal
+        env:
+          RELEASE_MODE: ${{ needs.prepare.outputs.mode }}
+          NPM_CLI: ${{ runner.temp }}/publisher/node_modules/npm/bin/npm-cli.js
+        run: node tools/deploy.mjs npm
+
+  github-release:
+    needs: [prepare, npm]
+    if: needs.prepare.outputs.mode == 'release' || needs.prepare.outputs.mode == 'resume'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - *checkout
+      - *node
+      - *files
+      - name: Promote the verified draft to Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MODE: ${{ needs.prepare.outputs.mode }}
+        run: node tools/deploy.mjs github
+
+  pages:
+    needs: github-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     permissions:
       contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@v5
-      - name: Deploy
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Deploy the tested gallery
         id: deployment
-        uses: actions/deploy-pages@v4
-  draft:
-    needs: tests
-    if: github.event_name == 'workflow_dispatch' && inputs.draft && github.ref == 'refs/heads/main'
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  verify-public:
+    needs: pages
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
+    timeout-minutes: 20
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: release-files
-      - name: Make a draft for review
+      - *checkout
+      - *node
+      - *files
+      - name: Verify GitHub assets, npm package and deployed Pages files
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          sha256sum -c SHA256SUMS.txt
-          version=$(tar -xOf frontend-studio-*.tgz package/package.json | jq -r .version)
-          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --generate-notes --title "Frontend Studio $version" frontend-studio-*.tgz studio.html SHA256SUMS.txt
+        run: node tools/deploy.mjs verify
+      - name: Install from the public registry in a clean profile and test update
+        run: npm run test:shortcuts -- --public

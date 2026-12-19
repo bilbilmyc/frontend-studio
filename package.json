@@ -11,8 +11,10 @@
   "homepage": "https://bilbilmyc.github.io/frontend-studio/",
   "engines": { "node": ">=20" },
   "scripts": {
+    "bump": "node tools/version.mjs",
+    "version": "node tools/version.mjs sync",
     "build": "node gallery/build.mjs",
-    "test": "node --test tests/cli.test.mjs tests/project.test.mjs tests/launcher.test.mjs",
+    "test": "node --test tests/cli.test.mjs tests/project.test.mjs tests/launcher.test.mjs tests/release.test.mjs",
     "test:shortcuts": "node tests/shortcuts.mjs",
     "test:project": "python tests/greenfield.py",
     "check": "node tools/verify.mjs",
