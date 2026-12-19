@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {setTimeout as sleep} from 'node:timers/promises';
-import {compare,increase} from './version.mjs';
-import {digest,finalize,integrity,missingAssets,name,npmReady,packageName,prepare,registry,releaseFiles,repo,site,verifyFiles} from './release.mjs';
+import {increase} from './version.mjs';
+import {checkPublished,digest,finalize,integrity,name,npmReady,packageName,prepare,registry,releaseFiles,repo,site,verifyFiles} from './release.mjs';
 
 const env=process.env;
 const command=process.argv[2];
@@ -127,15 +127,11 @@ async function publishNpm(){
 }
 
 async function checkPublic(){
-  const latest=await api.latest();
-  assert.equal(latest.tag_name,tag);
-  missingAssets(meta,latest);
-  assert.equal((await api.tag(tag)).object.sha,meta.sha);
+  await checkPublished(meta,api);
   for(const file of releaseFiles(version)){
     const response=await request('https://github.com/'+repo+'/releases/download/'+tag+'/'+file);
     assert.equal(digest(Buffer.from(await response.arrayBuffer())),meta.assets[file],file);
   }
-  assert.ok(npmReady(meta,await npmInfo()));
   const npmFile=await request(registry+name+'/-/'+packageName(version));
   assert.equal(integrity(Buffer.from(await npmFile.arrayBuffer())),meta.launcher);
   await waitFor('GitHub Pages '+tag,async()=>{
@@ -165,6 +161,11 @@ switch(command){
     assert.ok(!probe&&['release','resume'].includes(env.RELEASE_MODE));
     await finalize(meta,api);
     log('Verified GitHub latest '+tag+' and all release attachments.');
+    break;
+  case 'before-pages':
+    assert.ok(!probe);
+    await checkPublished(meta,api);
+    log('GitHub and npm still match the gallery for '+tag+'.');
     break;
   case 'verify':
     assert.ok(!probe);

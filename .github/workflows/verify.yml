@@ -62,14 +62,14 @@ jobs:
       - name: Test the new-project defaults in a temporary folder
         run: npm run test:project
       - run: npm run test:ui
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: gallery-debug
           path: |
             .checks/*.jpg
             .checks/gallery-issues.json
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-files
           if-no-files-found: error
@@ -80,10 +80,11 @@ jobs:
             dist/studio.html
             dist/SHA256SUMS.txt
             dist/release-manifest.json
-      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && env.REHEARSE != 'true'
         with:
           path: dist/site
+          retention-days: 7
 
   prepare:
     needs: tests
@@ -98,7 +99,7 @@ jobs:
       - *checkout
       - *node
       - &files
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-files
           path: dist
@@ -158,10 +159,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - *checkout
+      - *node
+      - *files
+      - name: Guard against retrying an obsolete deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/deploy.mjs before-pages
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Deploy the tested gallery
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   verify-public:
     needs: pages

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {changes,compare,increase} from '../tools/version.mjs';
-import {digest,finalize,integrity,manifest,npmReady,packageName,plan,prepare,releaseFiles,releaseNotes,verifyFiles} from '../tools/release.mjs';
+import {checkPublished,digest,finalize,integrity,manifest,npmReady,packageName,plan,prepare,releaseFiles,releaseNotes,verifyFiles} from '../tools/release.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const json=file=>JSON.parse(fs.readFileSync(file));
@@ -133,6 +133,20 @@ test('partial upload resumes missing assets, registry delay prevents promotion, 
   assert.equal(await prepare(meta,api,read,''),'resume');
   await finalize(meta,api);
   assert.deepEqual(writes,['draft',...releaseFiles(next),'publish']);
+});
+
+test('a retry cannot deploy a stale gallery after either channel advances',async t=>{
+  const {meta,api,read,makeLatest,info}=releaseFixture(t);
+  await prepare(meta,api,read,'');
+  makeLatest();
+  await finalize(meta,api);
+  await checkPublished(meta,api);
+  const latest=await api.latest();
+  const newer=increase(next,'patch');
+  await assert.rejects(checkPublished(meta,{...api,latest:async()=>({...latest,tag_name:'v'+newer})}));
+  await assert.rejects(checkPublished(meta,{...api,tag:async()=>({object:{sha:'another commit'}})}));
+  info['dist-tags'].latest=newer;
+  await assert.rejects(checkPublished(meta,api),/npm has advanced/);
 });
 
 test('a foreign tag, draft or npm package cannot be hijacked',async t=>{

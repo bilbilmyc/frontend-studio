@@ -123,10 +123,16 @@ export async function finalize(meta,api){
   const ref=await api.tag(tag);
   if(ref)assert.equal(ref.object.sha,meta.sha);
   if(draft.draft)await api.publish(draft.id);
+  await checkPublished(meta,api);
+}
+
+// A retry of only the Pages job can happen after a newer release has already finished.
+export async function checkPublished(meta,api){
   const published=await api.latest();
   assert.ok(!published.draft&&!published.prerelease);
   missingAssets(meta,published);
-  assert.equal((await api.tag(tag)).object.sha,meta.sha);
+  assert.equal((await api.tag('v'+meta.version)).object.sha,meta.sha);
+  assert.ok(npmReady(meta,await api.npm()),'npm latest does not match the gallery');
 }
 
 export function npmReady(meta,info){
